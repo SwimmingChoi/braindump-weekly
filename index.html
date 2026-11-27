@@ -219,6 +219,97 @@ body.is-dragging { user-select: none; cursor: grabbing; }
 .place-banner b { font-family: var(--font-body); font-style: normal; font-weight: 400; }
 .place-banner button { margin-left: auto; }
 
+/* routines: things done every day, kept apart from one-off tasks. A check counts for that day only. */
+.side-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--ink); border-radius: 6px; overflow: hidden; flex: none; }
+.side-switch button { height: 36px; border: 0; background: var(--surface); color: var(--muted); font-size: 13.5px; }
+.side-switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.side-switch .n { font-family: var(--font-display); margin-left: 4px; }
+.pane { display: flex; flex-direction: column; gap: 22px; }
+.layout[data-tab="routine"] #pane-list, .layout:not([data-tab="routine"]) #pane-routine { display: none; }
+.record-pane { display: none; }
+.rt-jump { display: none; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 2px; border: 0; border-block: 1px solid var(--line-soft); background: none; color: var(--ink); font-size: 13.5px; }
+.rt-jump .progress { flex: 1; }
+.rt-jump .c { font-family: var(--font-display); font-size: 16px; }
+.rt-new { display: flex; flex-direction: column; gap: 8px; }
+#rt-text { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 4px 0 8px; font-size: 15.5px; outline: none; }
+#rt-text:focus { border-bottom-color: var(--ink); }
+#rt-text::placeholder { color: var(--faint); }
+.rt-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.chip { height: 32px; padding: 0 11px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); font-size: 12.5px; }
+.chip.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.days { display: flex; gap: 4px; flex-basis: 100%; }
+.days button { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); font-size: 12px; padding: 0; }
+.days button.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.rt-time-wrap { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
+.rt-time, .rt-len { height: 32px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 0 6px; font-family: var(--font-display); font-size: 14px; }
+.progress { height: 3px; background: var(--line-soft); border-radius: 2px; overflow: hidden; }
+.progress i { display: block; height: 100%; background: var(--ink); }
+.rt-today { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--rule); padding-top: 14px; }
+.rt-head { display: flex; align-items: baseline; gap: 10px; }
+.rt-head .num { font-family: var(--font-display); font-size: 13px; letter-spacing: .14em; color: var(--muted); }
+.rt-head .title { font-family: var(--font-display); font-size: 24px; line-height: 1; }
+.rt-head .cnt { margin-left: auto; font-family: var(--font-display); font-size: 19px; }
+.cnt small, .c small { font-size: inherit; color: var(--muted); }
+.rt-gh { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; }
+.rt-gh .sw { width: 8px; height: 8px; border-radius: 2px; background: var(--bc); }
+.rt-gh b { color: var(--bi); }
+.rt-gh .when { font-size: 11.5px; color: var(--muted); }
+.rt-gh .cnt { margin-left: auto; font-family: var(--font-display); font-size: 14px; color: var(--muted); }
+.rt-list { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; align-items: center; }
+.rt-row { display: contents; }
+.rt-main { display: flex; align-items: center; gap: 10px; min-height: 36px; min-width: 0; }
+.rt-main .t-check { top: 0; }
+.rt-main .dash { width: 17px; flex: none; text-align: center; color: var(--faint); }
+.rt-row.is-done .t-name { color: var(--faint); text-decoration: line-through; }
+.rt-row.later .t-name { color: var(--muted); }
+.rt-note { font-size: 11px; color: var(--muted); margin-left: 4px; text-decoration: none; display: inline-block; }
+.rt-more { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; padding: 4px 0 12px; }
+.rt-reset { font-family: var(--font-display); font-style: italic; font-size: 12.5px; color: var(--muted); text-align: center; margin: 2px 0 0; }
+.rt-foot { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; border: 0; border-top: 1px solid var(--line-soft); background: none; padding: 0 2px; color: var(--ink); font-size: 13.5px; text-align: left; }
+.rt-foot .n { font-family: var(--font-display); font-size: 16px; }
+.block.routine { border: 1px solid color-mix(in srgb, var(--bc) 60%, transparent); background: color-mix(in srgb, var(--bc) 10%, transparent); touch-action: auto; }
+.block.routine.done { opacity: .55; }
+.block.routine.done .bt { text-decoration: line-through; }
+.block .ri { font-family: -apple-system, system-ui, sans-serif; font-size: 12px; font-weight: 600; color: var(--bc); margin-right: 3px; text-decoration: none; display: inline-block; }
+.dayhead .dc { font-family: var(--font-display); font-size: 12px; line-height: 1.4; }
+.dayhead .dc.later { color: var(--muted); }
+/* record: this month's checks per routine */
+.rec { display: flex; flex-direction: column; gap: 16px; }
+.rec-head { display: flex; align-items: center; justify-content: space-between; }
+.rec-head .m { font-family: var(--font-display); font-style: italic; font-size: 19px; }
+.rec-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--line-soft); padding: 12px 0; margin-top: -8px; }
+.rec-stats > div { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.rec-stats > div + div { border-left: 1px solid var(--line-soft); }
+.rec-stats b { font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1; }
+.rec-stats b small { font-size: 15px; }
+.rec-stats span { font-size: 11.5px; color: var(--muted); }
+.rec-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 6px; }
+.rec-week > div { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.rec-week .bar { width: 100%; height: 34px; display: flex; align-items: flex-end; background: var(--surface-2); border-radius: 2px; overflow: hidden; }
+.rec-week .bar i { display: block; width: 100%; background: var(--ink); }
+.rec-week .bar i.now { background: var(--faint); }
+.rec-week .c { font-family: var(--font-display); font-size: 12.5px; }
+.rec-week .d { font-family: var(--font-display); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.rec-week .d.now { color: var(--ink); }
+.rec-sub { display: flex; align-items: baseline; justify-content: space-between; }
+.rec-group { display: flex; flex-direction: column; gap: 7px; }
+.rec-gh { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.rec-gh .sw { width: 8px; height: 8px; border-radius: 2px; background: var(--bc); }
+.rec-gh b { color: var(--bi); }
+.rec-gh .pct { margin-left: auto; font-family: var(--font-display); color: var(--muted); }
+.rec-row { display: grid; grid-template-columns: 86px minmax(0, 1fr) 40px; column-gap: 10px; align-items: center; }
+.rec-row .nm { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rec-row .pct { font-family: var(--font-display); font-size: 13px; text-align: right; }
+.dots { display: flex; gap: 1.5px; min-width: 0; }
+.dots i { flex: 1 1 0; min-width: 0; max-width: 9px; height: 12px; border-radius: 1.5px; }
+.dots i.done { background: var(--bc); }
+.dots i.miss { border: 1px solid var(--line); }
+.dots i.todo { border: 1px dashed var(--bc); }
+.dots i.off { background: linear-gradient(var(--line), var(--line)) center / 5px 1px no-repeat; }
+.rec-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 11px; color: var(--muted); }
+.rec-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.rec-legend i { width: 7px; height: 12px; border-radius: 1.5px; --bc: var(--muted); }
+
 /* phone: list and calendar become two tabs; tasks are placed by tapping a slot */
 .tabs { display: none; }
 @media (max-width: 700px) {
@@ -230,13 +321,16 @@ body.is-dragging { user-select: none; cursor: grabbing; }
   .mh-right { position: absolute; top: -10px; right: -8px; }
   .mh-right .wk { display: none; }
   .rule { width: 28px; margin: 10px auto 12px; }
-  .tabs { display: flex; justify-content: center; gap: 28px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 25; background: var(--bg); padding-block: 4px 10px; margin-bottom: 8px; }
+  .tabs { display: flex; justify-content: center; gap: 22px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 25; background: var(--bg); padding-block: 4px 10px; margin-bottom: 8px; }
   .tabs button { border: 0; background: none; padding: 6px 2px; font-size: 14px; color: var(--muted); }
   .tabs button[aria-pressed="true"] { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
   .layout { grid-template-columns: minmax(0, 1fr); }
   .side { position: static; max-height: none; overflow: visible; }
-  .layout[data-tab="cal"] .side { display: none; }
-  .layout[data-tab="list"] .planner { display: none; }
+  .layout[data-tab="cal"] .side, .layout[data-tab="record"] .side { display: none; }
+  .layout:not([data-tab="cal"]) .planner { display: none; }
+  .layout[data-tab="record"] .record-pane { display: flex; }
+  .side-switch { display: none; }
+  .rt-jump { display: flex; }
   .cal-head { display: flex; }
   .grid { grid-template-columns: 38px repeat(7, minmax(98px, 1fr)); min-width: 730px; }
   .grid-scroll { scroll-snap-type: x mandatory; scroll-padding-left: 44px; }
@@ -317,12 +411,36 @@ body:has(.overlay:not([hidden])) { overflow: hidden; }
   <div class="rule"></div>
 
   <nav class="tabs" aria-label="보기 전환">
-    <button id="tab-list" aria-pressed="true">할 일</button>
-    <button id="tab-cal" aria-pressed="false">캘린더</button>
+    <button data-tab-btn="list" aria-pressed="true">할 일</button>
+    <button data-tab-btn="routine" aria-pressed="false">루틴</button>
+    <button data-tab-btn="cal" aria-pressed="false">캘린더</button>
+    <button data-tab-btn="record" aria-pressed="false">기록</button>
   </nav>
 
   <main class="layout" id="layout" data-tab="list">
     <aside class="side">
+      <div class="side-switch" aria-label="할 일 · 루틴 전환">
+        <button data-tab-btn="list" aria-pressed="true">할 일</button>
+        <button data-tab-btn="routine" aria-pressed="false">루틴<span class="n" id="switch-count"></span></button>
+      </div>
+
+      <div class="pane" id="pane-routine">
+        <section class="rt-new">
+          <label for="rt-text" class="eyebrow">new routine</label>
+          <input id="rt-text" placeholder="매일 하는 일을 적어요" autocomplete="off" enterkeyhint="done">
+          <div class="rt-opts" id="rt-opts"></div>
+          <div class="dump-row">
+            <span>넣을 곳</span>
+            <label class="cal-pick" id="rt-pick"><span class="sw"></span><select id="rt-cal" aria-label="새 루틴을 넣을 캘린더"></select></label>
+            <button id="rt-add" class="text-btn">add →</button>
+          </div>
+        </section>
+        <section class="rt-today" id="rt-today" aria-label="오늘 루틴"></section>
+        <button class="rt-foot" id="rt-foot" data-open-record></button>
+      </div>
+
+      <div class="pane" id="pane-list">
+      <button class="rt-jump" id="rt-jump" data-tab-btn="routine" hidden></button>
       <section class="dump">
         <label for="dump" class="eyebrow">brain dump</label>
         <textarea id="dump" rows="1" placeholder="Write it down, sort it later…"></textarea>
@@ -340,9 +458,11 @@ body:has(.overlay:not([hidden])) { overflow: hidden; }
         <button id="autofill" class="outline-btn">자동 배치하기</button>
         <span class="foot-note"><span id="save-status">saved on this device</span><span id="free-note"></span></span>
       </div>
+      </div>
     </aside>
 
     <section class="planner" id="planner" aria-label="주간 캘린더"></section>
+    <section class="record-pane rec" id="record-pane" aria-label="루틴 기록"></section>
   </main>
 </div>
 
@@ -391,10 +511,16 @@ body:has(.overlay:not([hidden])) { overflow: hidden; }
       <label class="btn file-btn">백업 불러오기<input type="file" id="st-import" accept="application/json,.json"></label></div>
     <p class="err" id="st-err" hidden></p>
     <div class="dialog-actions">
-      <span class="hint">버전 2026-11-03 · Margins</span>
+      <span class="hint">버전 2026-11-27 · 루틴</span>
       <button class="ghost-btn" id="st-cancel" style="margin-left:auto">닫기</button>
       <button class="primary" id="st-save">저장하고 동기화</button>
     </div>
+  </div>
+</div>
+<div id="record-dlg" class="overlay" hidden>
+  <div class="dialog wide" role="dialog" aria-modal="true" aria-label="루틴 기록">
+    <div class="rec" id="record-body"></div>
+    <div class="dialog-actions"><button class="ghost-btn" id="record-close" style="margin-left:auto">닫기</button></div>
   </div>
 </div>
 <div id="toast" class="toast" hidden><span id="toast-msg"></span><button id="toast-undo">되돌리기</button></div>
@@ -469,7 +595,7 @@ const weekKey = () => fmt(weekStart);
 const weekDates = () => Array.from({ length: 7 }, (_, i) => fmt(addDays(weekStart, i)));
 
 // ---------- state ----------
-function emptyState() { return { v: 1, tasks: [], blocks: [], ranges: { view: [7, 24], work: [9, 19] }, cals: {}, feeds: {}, relay: { url: '', token: '' }, lastSync: 0, meta: {}, pushedAt: 0, dataSyncAt: 0, dumpArea: 'life', hideDone: false, sample: false }; }
+function emptyState() { return { v: 1, tasks: [], blocks: [], ranges: { view: [7, 24], work: [9, 19] }, cals: {}, feeds: {}, relay: { url: '', token: '' }, lastSync: 0, meta: {}, pushedAt: 0, dataSyncAt: 0, dumpArea: 'life', hideDone: false, sample: false, routines: [], rdone: {}, rtArea: 'work' }; }
 function normalize(x) {
   const s = Object.assign(emptyState(), JSON.parse(JSON.stringify(x || {})));
   s.tasks = Array.isArray(s.tasks) ? s.tasks : []; s.blocks = Array.isArray(s.blocks) ? s.blocks : [];
@@ -478,6 +604,8 @@ function normalize(x) {
   s.feeds = s.feeds && typeof s.feeds === 'object' ? s.feeds : {};
   s.relay = { url: s.relay?.url || '', token: s.relay?.token || '' };
   s.meta = s.meta && typeof s.meta === 'object' ? s.meta : {};
+  s.routines = Array.isArray(s.routines) ? s.routines : [];
+  s.rdone = s.rdone && typeof s.rdone === 'object' ? s.rdone : {};
   for (const c of Object.values(s.cals)) if (!APPLE.some(([n]) => n === c.color)) c.color = 'blue';
   return s;
 }
@@ -695,7 +823,7 @@ function gaps(lane, date) {
   let wins = lane === 'work' ? (weekday ? [[ws, we]] : []) : (weekday ? [[vs, ws], [we, ve]] : [[vs, ve]]);
   wins = wins.map(([a, b]) => [Math.max(a, vs), Math.min(b, ve)]);
   if (date === today) { const n = Math.ceil(nowMin() / SNAP) * SNAP; wins = wins.map(([a, b]) => [Math.max(a, n), b]); }
-  const busy = [...blocksOn(date), ...extTimed(date).filter((x) => !x.ext.free)].map((x) => [x.start, x.start + x.dur]).sort((p, q) => p[0] - q[0]);
+  const busy = [...blocksOn(date), ...rtBlocks(date), ...extTimed(date).filter((x) => !x.ext.free)].map((x) => [x.start, x.start + x.dur]).sort((p, q) => p[0] - q[0]);
   const out = [];
   for (const [a, b] of wins) {
     let cur = a;
@@ -752,6 +880,205 @@ function renderSide() {
   $('#buckets').innerHTML = html;
 }
 
+// ---------- routines ----------
+// A routine repeats on chosen weekdays (0 = Mon). A check counts for that day only and is kept as 'date|id' in rdone,
+// so tomorrow starts empty and missed days stay missed. A routine with a time also shows up on the calendar.
+const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6], WEEKDAYS = [0, 1, 2, 3, 4];
+const rtDue = (r, date) => r.days.includes(dowOf(date)) && date >= (r.from || '');
+const rtDone = (r, date) => !!state.rdone[date + '|' + r.id];
+const dueOn = (date) => state.routines.filter((r) => rtDue(r, date));
+const rtBlocks = (date) => dueOn(date).filter((r) => r.time != null).map((r) => ({ id: 'r:' + r.id, rt: r, start: r.time, dur: r.dur || 30, title: r.text }));
+function dayStat(date) { const due = dueOn(date); return { due: due.length, done: due.filter((r) => rtDone(r, date)).length }; }
+const repMode = (days) => (days.length === 7 ? 'daily' : days.join() === WEEKDAYS.join() ? 'weekdays' : 'custom');
+const repLabel = (days) => (days.length === 7 ? '매일' : days.join() === WEEKDAYS.join() ? '평일' : days.join() === '5,6' ? '주말' : days.map((d) => DOW[d]).join('·') + (days.length === 1 ? '요일만' : ''));
+const LENS = [10, 15, 20, 30, 45, 60, 90, 120];
+let rtDraft = { days: [...ALL_DAYS], time: '' };   // the new-routine form
+let openRoutine = null;
+// repeat chips, weekday picker and time; the same controls serve the new-routine form and an open routine
+function optsHTML(days, time, len) {
+  const mode = repMode(days);
+  return `<button class="chip${mode === 'daily' ? ' on' : ''}" data-rep="daily">매일</button>
+    <button class="chip${mode === 'weekdays' ? ' on' : ''}" data-rep="weekdays">평일</button>
+    <button class="chip${mode === 'custom' ? ' on' : ''}" data-rep="custom">요일 고르기</button>
+    <span class="rt-time-wrap">시간 <input type="time" class="rt-time" step="300" value="${time}" aria-label="시간 (비워 두면 시간 없이)">${len != null && time ? `<select class="rt-len" aria-label="길이">${LENS.map((m) => `<option value="${m}"${m === len ? ' selected' : ''}>${dur(m)}</option>`).join('')}</select>` : ''}</span>
+    ${mode === 'custom' ? `<span class="days">${DOW.map((n, i) => `<button class="${days.includes(i) ? 'on' : ''}" data-day="${i}" aria-pressed="${days.includes(i)}">${n}</button>`).join('')}</span>` : ''}`;
+}
+function streakDays() {
+  const today = todayStr(), first = state.routines.reduce((a, r) => (r.from && r.from < a ? r.from : a), today);
+  let n = 0, d = parse(today);
+  const t0 = dayStat(today);
+  if (!(t0.due && t0.done === t0.due)) d = addDays(d, -1);
+  for (let guard = 0; guard < 3660 && fmt(d) >= first; guard++, d = addDays(d, -1)) {
+    const s = dayStat(fmt(d));
+    if (!s.due) continue;
+    if (s.done < s.due) break;
+    n++;
+  }
+  return n;
+}
+function monthStats(y, m) {
+  const today = todayStr(), last = new Date(y, m + 1, 0).getDate();
+  let done = 0, due = 0, full = 0;
+  for (let i = 1; i <= last; i++) {
+    const d = fmt(new Date(y, m, i)); if (d > today) break;
+    const s = dayStat(d);
+    done += s.done; due += d === today ? s.done : s.due;   // today's unchecked ones aren't missed yet
+    if (s.due && s.done === s.due) full++;
+  }
+  return { rate: due ? Math.round(done / due * 100) : null, full };
+}
+function renderRoutines() {
+  const today = todayStr(), cats = categories(), area = resolveCat(state.rtArea);
+  $('#rt-cal').innerHTML = cats.map((c) => `<option value="${esc(c.id)}"${c.id === area ? ' selected' : ''}>${esc(c.name)}</option>`).join('');
+  $('#rt-pick').className = 'cal-pick c-' + cat(area).color;
+  if (!$('#rt-opts').contains(document.activeElement)) $('#rt-opts').innerHTML = optsHTML(rtDraft.days, rtDraft.time, null);
+  const st = dayStat(today), pct = st.due ? st.done / st.due * 100 : 0;
+  $('#switch-count').textContent = st.due ? ` ${st.done}/${st.due}` : '';
+  $('#rt-jump').hidden = !st.due;
+  $('#rt-jump').innerHTML = `<span>오늘 루틴</span><span class="progress"><i style="width:${pct}%"></i></span><span class="c">${st.done}<small>/${st.due}</small></span><span class="c">→</span>`;
+  const row = (r, isToday) => {
+    const done = isToday && rtDone(r, today), open = openRoutine === r.id;
+    const right = r.time != null ? clock(r.time) : '—';
+    const note = !isToday ? repLabel(r.days) : r.days.length < 7 && repMode(r.days) !== 'weekdays' ? repLabel(r.days) : '';
+    const more = open ? `<div class="rt-more" data-rid="${r.id}">
+        <input class="t-text" value="${esc(r.text)}" aria-label="루틴 이름 고치기" enterkeyhint="done">
+        <div class="rt-opts">${optsHTML(r.days, r.time != null ? hm(r.time) : '', r.dur || 30)}</div>
+        <div class="more-acts"><label class="cal-pick c-${catColor(r.area)}"><span class="sw"></span><select class="rt-area" aria-label="캘린더">${cats.map((c) => `<option value="${esc(c.id)}"${c.id === resolveCat(r.area) ? ' selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
+          <button data-ract="del" class="warn">삭제</button></div></div>` : '';
+    return `<div class="rt-row${done ? ' is-done' : ''}${isToday ? '' : ' later'}" data-rid="${r.id}">
+      <span class="rt-main">${isToday ? `<input type="checkbox" class="t-check rt-check" ${done ? 'checked' : ''} aria-label="${esc(r.text)} 오늘 완료">` : '<span class="dash" aria-hidden="true">·</span>'}<button class="t-name" data-ract="open" aria-expanded="${open}">${esc(r.text)}${note ? ` <span class="rt-note">${esc(note)}</span>` : ''}</button></span>
+      <span class="t-when${done || !isToday ? ' dim' : ''}">${right}</span>${more}</div>`;
+  };
+  const group = (list, isToday) => cats.map((c) => {
+    const mine = list.filter((r) => resolveCat(r.area) === c.id); if (!mine.length) return '';
+    const modes = new Set(mine.map((r) => repLabel(r.days)));
+    const when = modes.size === 1 ? [...modes][0] : '';
+    const cnt = isToday ? `<span class="cnt">${mine.filter((r) => rtDone(r, today)).length}/${mine.length}</span>` : '';
+    return `<div class="rt-gh c-${c.color}"><span class="sw"></span><b>${esc(c.name)}</b><span class="when">${isToday ? esc(when) : ''}</span>${cnt}</div>
+      <div class="rt-list">${mine.map((r) => row(r, isToday)).join('')}</div>`;
+  }).join('');
+  const due = dueOn(today), later = state.routines.filter((r) => !rtDue(r, today));
+  let html;
+  if (!state.routines.length) html = '<p class="list-empty">아직 루틴이 없어요. 매일 하는 일을 위에 적고 add를 눌러 보세요.</p>';
+  else {
+    html = `<div class="rt-head"><span class="num">${DOW_EN[dowOf(today)]}.</span><span class="title">today</span><span class="cnt">${st.done}<small>/${st.due}</small></span></div>
+      <div class="progress"><i style="width:${pct}%"></i></div>`;
+    html += due.length ? group(due, true) + '<p class="rt-reset">resets tomorrow · 못 한 건 넘기지 않아요</p>' : '<p class="hint">오늘 할 루틴은 없어요.</p>';
+    if (later.length) html += `<div class="rt-head" style="margin-top:10px"><span class="num">—</span><span class="title" style="font-size:19px;font-style:italic;color:var(--muted)">other days</span></div>${group(later, false)}`;
+  }
+  $('#rt-today').innerHTML = html;
+  const now = new Date(), ms = monthStats(now.getFullYear(), now.getMonth());
+  $('#rt-foot').hidden = !state.routines.length;
+  $('#rt-foot').innerHTML = `<span>이번 달 <span class="n">${ms.rate ?? 0}%</span> · 연속 <span class="n">${streakDays()}</span>일</span><span>기록 보기 →</span>`;
+}
+function showRoutine(id, date) {
+  const r = state.routines.find((x) => x.id === id); if (!r) return;
+  toast(`${r.text} · ${catName(r.area)} · ${repLabel(r.days)} ${clock(r.time)}–${clock(r.time + (r.dur || 30))} · ${rtDone(r, date) ? '했어요' : date < todayStr() ? '못 했어요' : '아직이에요'}`);
+}
+const routineById = (id) => state.routines.find((r) => r.id === id);
+function applyRep(days, rep) { return rep === 'daily' ? [...ALL_DAYS] : rep === 'weekdays' ? [...WEEKDAYS] : days.length === 7 || days.join() === WEEKDAYS.join() ? [dowOf(todayStr())] : days; }
+function toggleDay(days, i) { const s = new Set(days); if (s.has(i)) { if (s.size > 1) s.delete(i); } else s.add(i); return [...s].sort(); }
+$('#rt-cal').addEventListener('change', (e) => { state.rtArea = e.target.value; commit(); });
+$('#rt-add').onclick = () => {
+  const text = $('#rt-text').value.trim();
+  if (!text) { $('#rt-text').focus(); return; }
+  const time = rtDraft.time ? toMin(rtDraft.time) : null;
+  state.routines.push({ id: uid(), text, area: resolveCat(state.rtArea), days: [...rtDraft.days], time, dur: 30, from: todayStr() });
+  $('#rt-text').value = ''; rtDraft = { days: [...ALL_DAYS], time: '' }; $('#rt-opts').innerHTML = '';
+  commit(); toast(`루틴 ‘${text}’을 만들었어요`);
+};
+$('#rt-text').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#rt-add').click(); } });
+$('#rt-opts').addEventListener('click', (e) => {
+  const rep = e.target.closest('[data-rep]')?.dataset.rep, day = e.target.closest('[data-day]')?.dataset.day;
+  if (rep) rtDraft.days = applyRep(rtDraft.days, rep); else if (day != null) rtDraft.days = toggleDay(rtDraft.days, +day); else return;
+  $('#rt-opts').innerHTML = optsHTML(rtDraft.days, rtDraft.time, null);
+});
+$('#rt-opts').addEventListener('change', (e) => { if (e.target.classList.contains('rt-time')) rtDraft.time = e.target.value; });
+$('#rt-today').addEventListener('click', (e) => {
+  const rowEl = e.target.closest('[data-rid]'); if (!rowEl) return;
+  const r = routineById(rowEl.dataset.rid); if (!r) return;
+  const act = e.target.closest('[data-ract]')?.dataset.ract;
+  const rep = e.target.closest('[data-rep]')?.dataset.rep, day = e.target.closest('[data-day]')?.dataset.day;
+  if (act === 'open') { openRoutine = openRoutine === r.id ? null : r.id; renderRoutines(); }
+  else if (act === 'del') {
+    const before = snap();
+    state.routines = state.routines.filter((x) => x.id !== r.id);
+    for (const k of Object.keys(state.rdone)) if (k.endsWith('|' + r.id)) delete state.rdone[k];
+    openRoutine = null; commit(before); toast('루틴을 삭제했어요', true);
+  }
+  else if (rep) { r.days = applyRep(r.days, rep); commit(); }
+  else if (day != null) { r.days = toggleDay(r.days, +day); commit(); }
+});
+$('#rt-today').addEventListener('change', (e) => {
+  const rowEl = e.target.closest('[data-rid]'); if (!rowEl) return;
+  const r = routineById(rowEl.dataset.rid); if (!r) return;
+  const el = e.target;
+  if (el.classList.contains('rt-check')) { const k = todayStr() + '|' + r.id; if (el.checked) state.rdone[k] = 1; else delete state.rdone[k]; commit(); }
+  else if (el.classList.contains('t-text')) { const v = el.value.trim(); if (v) r.text = v; commit(); }
+  else if (el.classList.contains('rt-time')) { r.time = el.value ? toMin(el.value) : null; commit(); }
+  else if (el.classList.contains('rt-len')) { r.dur = +el.value; commit(); }
+  else if (el.classList.contains('rt-area')) { r.area = el.value; commit(); }
+});
+$('#rt-today').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.classList.contains('t-text')) e.target.blur(); });
+
+// ---------- record: how the routines went, month by month ----------
+let recMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+function recordHTML() {
+  const today = todayStr(), y = recMonth.getFullYear(), m = recMonth.getMonth(), last = new Date(y, m + 1, 0).getDate();
+  const head = `<div class="rec-head"><span style="font-family:var(--font-display);font-size:24px;line-height:1">record</span>
+    <span><button class="arrow" data-rm="-1" aria-label="지난달">←</button><span class="m">${MONTHS[m][0].toUpperCase() + MONTHS[m].slice(1)}${y !== new Date().getFullYear() ? ' ' + y : ''}</span><button class="arrow" data-rm="1" aria-label="다음 달">→</button></span></div>`;
+  if (!state.routines.length) return head + '<p class="list-empty">아직 루틴이 없어요. 루틴 탭에서 만들면 여기에 매일 한 기록이 쌓여요.</p>';
+  if (fmt(recMonth) > today) return head + '<p class="list-empty">아직 오지 않은 달이에요.</p>';
+  const ms = monthStats(y, m);
+  let html = head + `<div class="rec-stats"><div><b>${ms.rate ?? '—'}<small>${ms.rate != null ? '%' : ''}</small></b><span>이번 달 완료</span></div>
+    <div><b>${ms.full}<small>일</small></b><span>전부 끝낸 날</span></div><div><b>${streakDays()}<small>일</small></b><span>연속</span></div></div>`;
+  html += '<div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">last 7 days</span><div class="rec-week">';
+  for (let i = 6; i >= 0; i--) {
+    const d = fmt(addDays(parse(today), -i)), s = dayStat(d), now = d === today;
+    html += `<div><span class="bar"><i class="${now ? 'now' : ''}" style="height:${s.due ? Math.round(s.done / s.due * 100) : 0}%"></i></span>
+      <span class="c">${s.due ? `${s.done}/${s.due}` : '—'}</span><span class="d${now ? ' now' : ''}">${DOW_EN[dowOf(d)]}</span></div>`;
+  }
+  html += '</div></div>';
+  const days = Array.from({ length: last }, (_, i) => fmt(new Date(y, m, i + 1))).filter((d) => d <= today);
+  html += `<div class="rec-sub"><span class="eyebrow">by routine</span><span class="eyebrow" style="letter-spacing:.04em;text-transform:none">${MON_SHORT[m].toLowerCase()} 1 ··· ${parse(days[days.length - 1]).getDate()}</span></div>`;
+  for (const c of categories()) {
+    const mine = state.routines.filter((r) => resolveCat(r.area) === c.id); if (!mine.length) continue;
+    let gd = 0, gdue = 0;
+    const rows = mine.map((r) => {
+      let d0 = 0, due = 0;
+      const dots = days.map((d) => {
+        if (!rtDue(r, d)) return '<i class="off"></i>';
+        const ok = rtDone(r, d);
+        if (ok) { d0++; due++; return '<i class="done"></i>'; }
+        if (d === today) return '<i class="todo"></i>';
+        due++; return '<i class="miss"></i>';
+      }).join('');
+      gd += d0; gdue += due;
+      return `<div class="rec-row"><span class="nm" title="${esc(r.text)}">${esc(r.text)}</span><span class="dots" aria-label="${esc(r.text)} ${d0}/${due}">${dots}</span><span class="pct">${due ? Math.round(d0 / due * 100) + '%' : '—'}</span></div>`;
+    }).join('');
+    const modes = new Set(mine.map((r) => repLabel(r.days)));
+    html += `<div class="rec-group c-${c.color}"><div class="rec-gh"><span class="sw"></span><b>${esc(c.name)}</b><span class="hint">${modes.size === 1 ? esc([...modes][0]) : ''}</span><span class="pct">${gdue ? Math.round(gd / gdue * 100) + '%' : '—'}</span></div>${rows}</div>`;
+  }
+  html += `<div class="rec-legend"><span><i class="dots-l" style="background:var(--muted)"></i>했어요</span><span><i style="border:1px solid var(--line)"></i>못 했어요</span>
+    <span><i style="background:linear-gradient(var(--line),var(--line)) center / 5px 1px no-repeat"></i>쉬는 날</span><span><i style="border:1px dashed var(--muted)"></i>오늘</span></div>`;
+  return html;
+}
+function renderRecord() {
+  if ($('#layout').dataset.tab === 'record') $('#record-pane').innerHTML = recordHTML();
+  if (!$('#record-dlg').hidden) $('#record-body').innerHTML = recordHTML();
+}
+function openRecord() {
+  if (narrow()) { setTab('record'); window.scrollTo({ top: 0 }); return; }
+  $('#record-dlg').hidden = false; renderRecord();
+}
+$('#record-close').onclick = () => { $('#record-dlg').hidden = true; };
+$('#record-dlg').addEventListener('click', (e) => { if (e.target.id === 'record-dlg') $('#record-dlg').hidden = true; });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#record-dlg').hidden) $('#record-dlg').hidden = true; });
+document.addEventListener('click', (e) => {
+  const rm = e.target.closest('[data-rm]'); if (!rm) return;
+  recMonth = new Date(recMonth.getFullYear(), recMonth.getMonth() + +rm.dataset.rm, 1); renderRecord();
+});
+
 // ---------- render: planner ----------
 function layoutCols(items) {
   const sorted = [...items].sort((a, b) => a.start - b.start || b.dur - a.dur);
@@ -771,7 +1098,8 @@ let selected = null;    // block picked on the calendar (A: tap to select, then 
 const narrow = () => matchMedia('(max-width: 700px)').matches;
 function setTab(t) {
   $('#layout').dataset.tab = t;
-  $('#tab-list').setAttribute('aria-pressed', t === 'list'); $('#tab-cal').setAttribute('aria-pressed', t === 'cal');
+  document.querySelectorAll('[data-tab-btn]').forEach((b) => { if (!b.classList.contains('rt-jump')) b.setAttribute('aria-pressed', b.dataset.tabBtn === t); });
+  if (t === 'record') renderRecord();
 }   // calendar connection status line
 function weekLabel() {
   const last = addDays(weekStart, 6), a = weekStart;
@@ -794,7 +1122,9 @@ function renderPlanner() {
     ${note}
     <div class="grid-scroll"><div class="grid"><div class="corner"></div>`;
   dates.forEach((d, i) => {
-    html += `<div class="dayhead${d === today ? ' today' : ''}${i >= 5 ? ' weekend' : ''}"><span class="dn">${DOW_EN[i]}</span><span class="dd">${parse(d).getDate()}</span></div>`;
+    const st = dayStat(d);
+    const dc = st.due ? `<span class="dc${d > today ? ' later' : ''}">${st.done}<small>/${st.due}</small>${d <= today && st.done === st.due ? ' ✓' : ''}</span>` : '';
+    html += `<div class="dayhead${d === today ? ' today' : ''}${i >= 5 ? ' weekend' : ''}"><span class="dn">${DOW_EN[i]}</span><span class="dd">${parse(d).getDate()}</span>${dc}</div>`;
   });
   html += '<div class="allday-label">all day</div>';
   dates.forEach((d) => {
@@ -805,7 +1135,7 @@ function renderPlanner() {
   html += '</div>';
   dates.forEach((d, di) => {
     html += `<div class="daycol" data-date="${d}" style="height:${height}px">`;
-    for (const { b, col, n } of layoutCols([...blocksOn(d), ...extTimed(d)])) {
+    for (const { b, col, n } of layoutCols([...blocksOn(d), ...extTimed(d), ...rtBlocks(d)])) {
       const st = Math.max(b.start, hs * 60), en = Math.min(b.start + b.dur, he * 60);
       if (en <= st) continue;
       const top = (st - hs * 60) * PPM, h = Math.max((en - st) * PPM - 2, 13);
@@ -814,17 +1144,18 @@ function renderPlanner() {
       const title = t ? t.text : b.title;
       const unsorted = t && (t.size || 'none') === 'none';
       let kindCls;
-      if (b.ext) kindCls = `event ext c-${state.cals[b.ext.cal].color}`;
+      if (b.rt) kindCls = `routine c-${catColor(b.rt.area)}${rtDone(b.rt, d) ? ' done' : ''}`;
+      else if (b.ext) kindCls = `event ext c-${state.cals[b.ext.cal].color}`;
       else if (b.kind === 'task') kindCls = `task c-${catColor(b.lane)}${unsorted ? ' unsorted' : ''}${t && t.done ? ' done' : ''}`;
       else kindCls = `event c-${catColor(b.lane)}`;
       const style = `top:${top + 1}px;height:${h}px;left:calc(${col * w}% + 1px);width:calc(${w}% - 2px)`;
-      const idAttr = b.ext ? `data-ext="${esc(b.ext.id)}"` : `data-id="${b.id}"`;
-      const sel = !b.ext && b.id === selected;
+      const idAttr = b.rt ? `data-rt="${b.rt.id}"` : b.ext ? `data-ext="${esc(b.ext.id)}"` : `data-id="${b.id}"`;
+      const sel = !b.ext && !b.rt && b.id === selected;
       if (sel) kindCls += ' selected';
       const menu = sel ? `<div class="blk-menu${top < 52 ? ' below' : ''}${di === 0 ? ' left' : di === 6 ? ' right' : ''}"><button data-bact="detail">자세히</button>${b.kind === 'task' ? '<button data-bact="tolist">목록으로</button>' : ''}<button data-bact="del" class="warn">삭제</button></div>` : '';
       const dots = sel ? '<span class="h-top" data-handle="top" aria-hidden="true"></span><span class="h-bot" data-handle="bot" aria-hidden="true"></span>' : '';
       html += `<div class="block ${kindCls}${h < 30 ? ' tiny' : ''}" ${idAttr} data-date="${d}" style="${style}" title="${esc(title)} ${hm(b.start)}–${hm(b.start + b.dur)}">
-        <span class="bt">${esc(title)}</span><span class="bm">${clock(b.start)} – ${clock(b.start + b.dur)}${b.repeat ? ' <span class="rep">· weekly</span>' : ''}</span>${unsorted ? '<span class="q" aria-label="시간 미정">?</span>' : ''}${dots}${menu}</div>`;
+        <span class="bt">${b.rt ? '<span class="ri" aria-label="루틴">↻</span>' : ''}${esc(title)}</span><span class="bm">${clock(b.start)} – ${clock(b.start + b.dur)}${b.repeat ? ' <span class="rep">· weekly</span>' : ''}</span>${unsorted ? '<span class="q" aria-label="시간 미정">?</span>' : ''}${dots}${menu}</div>`;
     }
     if (d === today) { const m = nowMin(); if (m >= hs * 60 && m <= he * 60) html += `<div class="now-line" style="top:${(m - hs * 60) * PPM}px"></div>`; }
     html += '</div>';
@@ -834,7 +1165,7 @@ function renderPlanner() {
   $('#planner').innerHTML = html;
   const gs = document.querySelector('.grid-scroll'); if (gs) gs.scrollLeft = prevScroll;
 }
-function render() { renderSide(); renderPlanner(); }
+function render() { renderSide(); renderRoutines(); renderPlanner(); renderRecord(); }
 
 $('#planner').addEventListener('click', (e) => {
   if (e.target.id === 'cal-action') { calAction(); return; }
@@ -1061,8 +1392,10 @@ $('#autofill').onclick = () => {
 // ---------- week nav / banner ----------
 const goWeek = (d) => { weekStart = d; renderPlanner(); };
 
-$('#tab-list').onclick = () => setTab('list');
-$('#tab-cal').onclick = () => setTab('cal');
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-tab-btn]'); if (b) { setTab(b.dataset.tabBtn); if (narrow()) window.scrollTo({ top: 0 }); return; }
+  if (e.target.closest('[data-open-record]')) openRecord();
+});
 
 // ---------- toast ----------
 let toastTimer;
@@ -1149,8 +1482,8 @@ document.addEventListener('pointerdown', (e) => {
     const t = taskById(grip.closest('.task').dataset.id);
     drag = { ...base, type: 'task', taskId: t.id, len: SIZES[t.size || 'none'].dur, label: t.text, offY: 0 };
     e.preventDefault();
-  } else if (blk && blk.dataset.ext) {
-    drag = { ...base, type: 'ext', ext: blk.dataset.ext };
+  } else if (blk && (blk.dataset.ext || blk.dataset.rt)) {
+    drag = { ...base, type: 'ext', ext: blk.dataset.ext, rt: blk.dataset.rt, date: blk.dataset.date };
   } else if (blk) {
     if (e.target.closest('.blk-menu')) return;          // menu buttons handle their own clicks
     const b = blockById(blk.dataset.id);
@@ -1236,7 +1569,7 @@ window.addEventListener('pointerup', () => {
   }
   if (!d.started) {
     cleanupDrag();
-    if (d.type === 'ext') showExt(d.ext);
+    if (d.type === 'ext') { if (d.rt) showRoutine(d.rt, d.date); else showExt(d.ext); }
     else if (d.type === 'press') showBlock(d.id, d.date);
     else if (d.type === 'move' || d.type === 'resize' || d.type === 'resize-top') { /* tap on the selected block: keep it selected */ }
     else if (d.type === 'new' && selected && !placing) { selected = null; render(); }
@@ -1274,7 +1607,7 @@ window.addEventListener('pointerup', () => {
 });
 
 // refresh the "now" line and remaining-free-time every few minutes
-setInterval(() => { if (!drag && $('#editor').hidden) renderPlanner(); }, 5 * 60 * 1000);
+setInterval(() => { if (!drag && $('#editor').hidden && !document.activeElement?.matches('input, textarea, select')) render(); }, 5 * 60 * 1000);
 
 // ---------- sync between devices (through the relay's KV store) ----------
 // Every task, placed block, calendar and preference is one item stamped with when it last changed.
@@ -1284,7 +1617,9 @@ const SYNC_KEYS = (s) => {
   for (const t of s.tasks) out['t:' + t.id] = t;
   for (const b of s.blocks) out['b:' + b.id] = b;
   for (const [id, c] of Object.entries(s.cals)) out['c:' + id] = { name: c.name, url: c.url, color: c.color, work: !!c.work, hidden: !!c.hidden };
-  out['p:prefs'] = { ranges: s.ranges, dumpArea: s.dumpArea, hideDone: !!s.hideDone };
+  for (const r of s.routines) out['r:' + r.id] = r;
+  for (const k of Object.keys(s.rdone)) out['d:' + k] = 1;
+  out['p:prefs'] = { ranges: s.ranges, dumpArea: s.dumpArea, hideDone: !!s.hideDone, rtArea: s.rtArea };
   return out;
 };
 // record which items changed since the last save
@@ -1310,12 +1645,14 @@ function applyItems(items) {
   const order = (arr, prev) => { const pos = new Map(prev.map((x, i) => [x.id, i])); return arr.sort((x, y) => (pos.get(x[1].v.id) ?? 1e9 + x[1].u) - (pos.get(y[1].v.id) ?? 1e9 + y[1].u)).map(([, it]) => it.v); };
   state.tasks = order(pick('t:'), state.tasks);
   state.blocks = order(pick('b:'), state.blocks);
+  state.routines = order(pick('r:'), state.routines);
+  state.rdone = Object.fromEntries(pick('d:').map(([k]) => [k, 1]));
   const cals = {};
   for (const [id, it] of pick('c:')) cals[id] = { ...it.v };
   for (const id of Object.keys(state.feeds)) if (!cals[id]) delete state.feeds[id];
   state.cals = cals;
   const p = items['p:prefs'];
-  if (p && !p.d) { state.ranges = p.v.ranges || state.ranges; state.dumpArea = p.v.dumpArea || state.dumpArea; state.hideDone = !!p.v.hideDone; }
+  if (p && !p.d) { state.ranges = p.v.ranges || state.ranges; state.dumpArea = p.v.dumpArea || state.dumpArea; state.hideDone = !!p.v.hideDone; state.rtArea = p.v.rtArea || state.rtArea; }
   const m = {};
   for (const [k, it] of Object.entries(items)) m[k] = it.d ? { u: it.u, d: 1 } : { u: it.u, h: JSON.stringify(it.v) };
   state.meta = m;
@@ -1330,6 +1667,7 @@ function dedupeCals() {
     if (!keep) { seen.set(key, id); continue; }
     for (const t of state.tasks) if (t.area === id) t.area = keep;
     for (const b of state.blocks) if (b.lane === id) b.lane = keep;
+    for (const r of state.routines) if (r.area === id) r.area = keep;
     if (state.dumpArea === id) state.dumpArea = keep;
     delete state.cals[id]; delete state.feeds[id]; changed = true;
   }
