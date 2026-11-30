@@ -511,7 +511,7 @@ body:has(.overlay:not([hidden])) { overflow: hidden; }
       <label class="btn file-btn">백업 불러오기<input type="file" id="st-import" accept="application/json,.json"></label></div>
     <p class="err" id="st-err" hidden></p>
     <div class="dialog-actions">
-      <span class="hint">버전 2026-11-27 · 루틴</span>
+      <span class="hint">버전 2026-11-30 · 루틴</span>
       <button class="ghost-btn" id="st-cancel" style="margin-left:auto">닫기</button>
       <button class="primary" id="st-save">저장하고 동기화</button>
     </div>
@@ -966,7 +966,9 @@ function renderRoutines() {
     html += due.length ? group(due, true) + '<p class="rt-reset">resets tomorrow · 못 한 건 넘기지 않아요</p>' : '<p class="hint">오늘 할 루틴은 없어요.</p>';
     if (later.length) html += `<div class="rt-head" style="margin-top:10px"><span class="num">—</span><span class="title" style="font-size:19px;font-style:italic;color:var(--muted)">other days</span></div>${group(later, false)}`;
   }
-  $('#rt-today').innerHTML = html;
+  // don't rebuild the list under an open picker or a name being typed; it redraws once that field lets go
+  const ae = document.activeElement;
+  if (!($('#rt-today').contains(ae) && ae.matches('input:not([type="checkbox"]), select'))) $('#rt-today').innerHTML = html;
   const now = new Date(), ms = monthStats(now.getFullYear(), now.getMonth());
   $('#rt-foot').hidden = !state.routines.length;
   $('#rt-foot').innerHTML = `<span>이번 달 <span class="n">${ms.rate ?? 0}%</span> · 연속 <span class="n">${streakDays()}</span>일</span><span>기록 보기 →</span>`;
@@ -982,6 +984,7 @@ $('#rt-cal').addEventListener('change', (e) => { state.rtArea = e.target.value; 
 $('#rt-add').onclick = () => {
   const text = $('#rt-text').value.trim();
   if (!text) { $('#rt-text').focus(); return; }
+  rtDraft.time = $('#rt-opts .rt-time')?.value ?? rtDraft.time;
   const time = rtDraft.time ? toMin(rtDraft.time) : null;
   state.routines.push({ id: uid(), text, area: resolveCat(state.rtArea), days: [...rtDraft.days], time, dur: 30, from: todayStr() });
   $('#rt-text').value = ''; rtDraft = { days: [...ALL_DAYS], time: '' }; $('#rt-opts').innerHTML = '';
@@ -993,7 +996,8 @@ $('#rt-opts').addEventListener('click', (e) => {
   if (rep) rtDraft.days = applyRep(rtDraft.days, rep); else if (day != null) rtDraft.days = toggleDay(rtDraft.days, +day); else return;
   $('#rt-opts').innerHTML = optsHTML(rtDraft.days, rtDraft.time, null);
 });
-$('#rt-opts').addEventListener('change', (e) => { if (e.target.classList.contains('rt-time')) rtDraft.time = e.target.value; });
+// iPhone's time wheel fires change on every turn, so the time is only read, never redrawn, until the picker closes
+for (const ev of ['input', 'change', 'focusout']) $('#rt-opts').addEventListener(ev, (e) => { if (e.target.classList.contains('rt-time')) rtDraft.time = e.target.value; });
 $('#rt-today').addEventListener('click', (e) => {
   const rowEl = e.target.closest('[data-rid]'); if (!rowEl) return;
   const r = routineById(rowEl.dataset.rid); if (!r) return;
@@ -1015,9 +1019,13 @@ $('#rt-today').addEventListener('change', (e) => {
   const el = e.target;
   if (el.classList.contains('rt-check')) { const k = todayStr() + '|' + r.id; if (el.checked) state.rdone[k] = 1; else delete state.rdone[k]; commit(); }
   else if (el.classList.contains('t-text')) { const v = el.value.trim(); if (v) r.text = v; commit(); }
-  else if (el.classList.contains('rt-time')) { r.time = el.value ? toMin(el.value) : null; commit(); }
   else if (el.classList.contains('rt-len')) { r.dur = +el.value; commit(); }
   else if (el.classList.contains('rt-area')) { r.area = el.value; commit(); }
+});
+$('#rt-today').addEventListener('focusout', (e) => {
+  const el = e.target, r = routineById(el.closest('[data-rid]')?.dataset.rid);
+  if (r && el.classList.contains('rt-time')) { const t = el.value ? toMin(el.value) : null; if (t !== r.time) r.time = t; setTimeout(() => commit(), 0); }
+  else if (r && el.matches('.t-text, select')) setTimeout(() => renderRoutines(), 0);
 });
 $('#rt-today').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.classList.contains('t-text')) e.target.blur(); });
 
