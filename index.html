@@ -226,10 +226,7 @@ body.is-dragging { user-select: none; cursor: grabbing; }
 .side-switch .n { font-family: var(--font-display); margin-left: 4px; }
 .pane { display: flex; flex-direction: column; gap: 22px; }
 .layout[data-tab="routine"] #pane-list, .layout:not([data-tab="routine"]) #pane-routine { display: none; }
-.record-pane { display: none; }
-.rt-jump { display: none; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 2px; border: 0; border-block: 1px solid var(--line-soft); background: none; color: var(--ink); font-size: 13.5px; }
-.rt-jump .progress { flex: 1; }
-.rt-jump .c { font-family: var(--font-display); font-size: 16px; }
+#record-pane { display: none; }   /* only the phone's 기록 tab shows it; wide screens open the record as a dialog */
 .rt-new { display: flex; flex-direction: column; gap: 8px; }
 #rt-text { width: 100%; border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 4px 0 8px; font-size: 15.5px; outline: none; }
 #rt-text:focus { border-bottom-color: var(--ink); }
@@ -328,9 +325,8 @@ body.is-dragging { user-select: none; cursor: grabbing; }
   .side { position: static; max-height: none; overflow: visible; }
   .layout[data-tab="cal"] .side, .layout[data-tab="record"] .side { display: none; }
   .layout:not([data-tab="cal"]) .planner { display: none; }
-  .layout[data-tab="record"] .record-pane { display: flex; }
+  .layout[data-tab="record"] #record-pane { display: flex; }
   .side-switch { display: none; }
-  .rt-jump { display: flex; }
   .cal-head { display: flex; }
   .grid { grid-template-columns: 38px repeat(7, minmax(98px, 1fr)); min-width: 730px; }
   .grid-scroll { scroll-snap-type: x mandatory; scroll-padding-left: 44px; }
@@ -421,7 +417,7 @@ body:has(.overlay:not([hidden])) { overflow: hidden; }
     <aside class="side">
       <div class="side-switch" aria-label="할 일 · 루틴 전환">
         <button data-tab-btn="list" aria-pressed="true">할 일</button>
-        <button data-tab-btn="routine" aria-pressed="false">루틴<span class="n" id="switch-count"></span></button>
+        <button data-tab-btn="routine" aria-pressed="false">루틴</button>
       </div>
 
       <div class="pane" id="pane-routine">
@@ -440,7 +436,6 @@ body:has(.overlay:not([hidden])) { overflow: hidden; }
       </div>
 
       <div class="pane" id="pane-list">
-      <button class="rt-jump" id="rt-jump" data-tab-btn="routine" hidden></button>
       <section class="dump">
         <label for="dump" class="eyebrow">brain dump</label>
         <textarea id="dump" rows="1" placeholder="Write it down, sort it later…"></textarea>
@@ -511,7 +506,7 @@ body:has(.overlay:not([hidden])) { overflow: hidden; }
       <label class="btn file-btn">백업 불러오기<input type="file" id="st-import" accept="application/json,.json"></label></div>
     <p class="err" id="st-err" hidden></p>
     <div class="dialog-actions">
-      <span class="hint">버전 2026-11-30 · 루틴</span>
+      <span class="hint">버전 2026-12-01 · 루틴</span>
       <button class="ghost-btn" id="st-cancel" style="margin-left:auto">닫기</button>
       <button class="primary" id="st-save">저장하고 동기화</button>
     </div>
@@ -933,9 +928,6 @@ function renderRoutines() {
   $('#rt-pick').className = 'cal-pick c-' + cat(area).color;
   if (!$('#rt-opts').contains(document.activeElement)) $('#rt-opts').innerHTML = optsHTML(rtDraft.days, rtDraft.time, null);
   const st = dayStat(today), pct = st.due ? st.done / st.due * 100 : 0;
-  $('#switch-count').textContent = st.due ? ` ${st.done}/${st.due}` : '';
-  $('#rt-jump').hidden = !st.due;
-  $('#rt-jump').innerHTML = `<span>오늘 루틴</span><span class="progress"><i style="width:${pct}%"></i></span><span class="c">${st.done}<small>/${st.due}</small></span><span class="c">→</span>`;
   const row = (r, isToday) => {
     const done = isToday && rtDone(r, today), open = openRoutine === r.id;
     const right = r.time != null ? clock(r.time) : '—';
@@ -1106,7 +1098,7 @@ let selected = null;    // block picked on the calendar (A: tap to select, then 
 const narrow = () => matchMedia('(max-width: 700px)').matches;
 function setTab(t) {
   $('#layout').dataset.tab = t;
-  document.querySelectorAll('[data-tab-btn]').forEach((b) => { if (!b.classList.contains('rt-jump')) b.setAttribute('aria-pressed', b.dataset.tabBtn === t); });
+  document.querySelectorAll('[data-tab-btn]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tabBtn === t));
   if (t === 'record') renderRecord();
 }   // calendar connection status line
 function weekLabel() {
