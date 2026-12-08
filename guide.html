@@ -42,7 +42,7 @@ header h1 small { display: block; font-size: 12px; letter-spacing: .14em; text-t
 .back { font-family: var(--font-display); font-size: 17px; white-space: nowrap; }
 
 .lead { font-size: 16px; margin: 26px 0 18px; }
-.toc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 8px; padding: 0; list-style: none; }
+.toc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 8px; padding: 0; list-style: none; }
 .toc a { display: block; height: 100%; text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
 .toc a:hover { border-color: var(--ink); }
 .toc b { display: block; font-weight: 700; }
@@ -134,7 +134,8 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
 <p class="lead">할 일 정리, 직접 넣는 일정, 루틴은 <b>설정 없이 바로</b> 쓸 수 있어요. 아래는 필요할 때만 하면 돼요.</p>
 <ul class="toc">
   <li><a href="#home"><b>홈 화면에 추가</b><span>앱처럼 열기 · 1분</span></a></li>
-  <li><a href="#calendar"><b>캘린더 연결</b><span>아이폰 · Google · Outlook 일정 보기 · 2분</span></a></li>
+  <li><a href="#routines"><b>루틴과 기록</b><span>매일 하는 일 체크 · 설정 없음</span></a></li>
+  <li><a href="#calendar"><b>캘린더 연결</b><span>아이폰 · Google · Outlook 일정 보기, 앱 전용 캘린더 · 2분</span></a></li>
   <li><a href="#devices"><b>여러 기기에서 쓰기</b><span>선택 · 고급 · 15분</span></a></li>
 </ul>
 
@@ -169,9 +170,51 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   </div>
 </section>
 
+<!-- ============ routines ============ -->
+<section id="routines">
+  <h2><span class="no">ii.</span>루틴과 기록</h2>
+  <p class="sub">매일 하는 일은 할 일 목록 대신 <b>루틴</b> 탭에서 관리해요. 설정할 건 없어요.</p>
+  <div class="step">
+    <div class="txt"><span class="n">1</span><div><p><b>루틴</b> 탭에서 할 일을 적고, 반복할 날을 골라요.</p>
+      <ul class="plain note">
+        <li><b>매일</b> · <b>평일</b> · <b>요일 고르기</b> 중에 골라요.</li>
+        <li>시간은 선택이에요. 넣으면 주간 캘린더의 그 시간에 ↻ 표시와 함께 보여요.</li>
+        <li><b>넣을 곳</b>으로 직장 · 개인처럼 캘린더별로 나눠요. 오늘 목록도 캘린더별로 묶여 보여요.</li>
+      </ul></div></div>
+    <img class="shot" src="docs/phone-routine.png" alt="루틴 탭 예시: 새 루틴 입력, 오늘 루틴 목록과 달성 개수" loading="lazy">
+  </div>
+  <div class="step">
+    <div class="txt"><span class="n">2</span><div><p>한 일은 체크해요. 체크는 <b>그날에만</b> 남아요.</p><p class="note">못 한 루틴은 다음 날로 넘어가지 않아요. 다음 날엔 새로 시작해요. 할 일 목록에도 섞이지 않아요.</p></div></div>
+    <div class="mock phone" aria-hidden="true">
+      <div class="title">today <span style="float:right;font-weight:400">2/3</span></div>
+      <div class="group">
+        <div class="row"><span><span class="dot" style="background:#D9B13B"></span>개인</span><span class="dim">1/2</span></div>
+        <div class="row"><span>☑ <s style="color:var(--muted)">스트레칭</s></span><span class="dim">7:30</span></div>
+        <div class="row"><span>☐ 하루 회고</span><span class="dim">—</span></div>
+      </div>
+      <p style="text-align:center;color:var(--muted);font-size:11px;margin:8px 0 0">resets tomorrow · 못 한 건 넘기지 않아요</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="txt"><span class="n">3</span><div><p><b>기록</b> 탭에서 지난 기록을 봐요. (넓은 화면에선 루틴 아래 기록 버튼)</p>
+      <ul class="plain note">
+        <li>이번 달 완료율 · 전부 끝낸 날 · 연속 일수</li>
+        <li>최근 7일 막대그래프</li>
+        <li>루틴마다 한 달 동안 한 날 · 못 한 날 · 쉬는 날을 점으로 보여 줘요. ← → 로 지난달도 볼 수 있어요.</li>
+      </ul></div></div>
+    <div class="mock" aria-hidden="true">
+      <div class="group">
+        <div class="row"><b>86%</b><span class="dim">이번 달 완료</span><b>12일</b><span class="dim">연속</span></div>
+        <div class="row"><span>스트레칭</span><span style="letter-spacing:1px;color:var(--muted)">●●●○●●●●○●●●</span></div>
+        <div class="row"><span>메일함 비우기</span><span style="letter-spacing:1px;color:var(--muted)">●●●●●–●●●●●–</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ 2. calendar + sync ============ -->
 <section id="calendar">
-  <h2><span class="no">ii.</span>캘린더 연결</h2>
+  <h2><span class="no">iii.</span>캘린더 연결</h2>
   <p class="sub">링크를 복사해서 붙여 넣으면 끝이에요. 가입할 것도, 만들 것도 없어요. 캘린더에서 일정을 바꾸면 앱에도 알아서 반영돼요.</p>
 
   <h3>A. 캘린더 링크 복사하기</h3>
@@ -279,7 +322,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
 
 <!-- ============ 3. devices (advanced) ============ -->
 <section id="devices">
-  <h2><span class="no">iii.</span>여러 기기에서 쓰기 <span class="sub" style="font-size:14px;margin:0">선택 · 고급</span></h2>
+  <h2><span class="no">iv.</span>여러 기기에서 쓰기 <span class="sub" style="font-size:14px;margin:0">선택 · 고급</span></h2>
   <p class="sub">아이폰과 아이패드처럼 여러 기기에서 할 일을 맞추고 싶을 때만 해요. 한 기기만 쓴다면 건너뛰어요.</p>
   <div class="callout">
     <p>할 일을 기기끼리 맞추려면 어딘가에 저장해야 해요. 다른 사람 데이터를 맡아 두지 않도록, <b>나만 쓰는 서버</b>(Cloudflare Worker, 무료)를 직접 만들어요. GitHub와 Cloudflare 계정이 필요하고 15분쯤 걸려요.</p>
@@ -357,7 +400,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
 
 <!-- ============ 4. notes ============ -->
 <section id="notes">
-  <h2><span class="no">iv.</span>꼭 알아 둘 것</h2>
+  <h2><span class="no">v.</span>꼭 알아 둘 것</h2>
   <ul class="plain">
     <li>할 일은 <b>내 기기에만</b> 저장돼요. 여러 기기 동기화를 켰다면 <b>내 서버</b>에도 저장돼요. 만든 사람에게는 전송되지 않아요.</li>
     <li>캘린더 링크는 아는 사람이면 일정을 볼 수 있어요. 다른 곳에 올리지 마세요.</li>
