@@ -134,7 +134,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
 <p class="lead">할 일 정리, 직접 넣는 일정, 루틴은 <b>설정 없이 바로</b> 쓸 수 있어요. 아래는 필요할 때만 하면 돼요.</p>
 <ul class="toc">
   <li><a href="#home"><b>홈 화면에 추가</b><span>앱처럼 열기 · 1분</span></a></li>
-  <li><a href="#calendar"><b>캘린더 · 동기화 연결</b><span>내 일정 불러오기, 기기끼리 맞추기 · 15분</span></a></li>
+  <li><a href="#calendar"><b>캘린더 연결</b><span>아이폰 · Google · Outlook 일정 불러오기 · 15분</span></a></li>
   <li><a href="#notes"><b>꼭 알아 둘 것</b><span>비밀번호, 백업</span></a></li>
 </ul>
 
@@ -155,7 +155,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
     </div>
   </div>
   <div class="step">
-    <div class="txt"><span class="n">2</span><div><p><b>홈 화면에 추가</b> → <b>추가</b>를 눌러요. 이제 홈 화면의 <b>브레인덤프</b> 아이콘으로 열어요.</p><p class="note">홈 화면 앱과 Safari는 저장 공간이 따로예요. 동기화를 안 쓴다면 한쪽에서만 쓰세요.</p></div></div>
+    <div class="txt"><span class="n">2</span><div><p><b>홈 화면에 추가</b> → <b>추가</b>를 눌러요. 이제 홈 화면의 <b>브레인덤프</b> 아이콘으로 열어요.</p><p class="note">홈 화면 앱과 Safari는 저장 공간이 따로예요. 한쪽에서만 쓰세요.</p></div></div>
     <div class="mock phone" aria-hidden="true">
       <div class="sheet">
         <div class="group">
@@ -171,12 +171,12 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
 
 <!-- ============ 2. calendar + sync ============ -->
 <section id="calendar">
-  <h2><span class="no">ii.</span>캘린더 · 동기화 연결</h2>
-  <p class="sub">처음 한 번만 해요. 무료이고, 카드 등록도 필요 없어요.</p>
+  <h2><span class="no">ii.</span>캘린더 연결</h2>
+  <p class="sub">처음 한 번만 해요. 무료이고, 카드 등록도 필요 없어요. 연결하면 캘린더에서 일정을 바꿔도 앱에 알아서 반영돼요.</p>
 
   <div class="callout">
-    <p><b>왜 서버가 필요해요?</b> 브라우저는 캘린더 파일을 직접 받지 못해요. 그래서 <b>나만 쓰는 작은 중계 서버</b>(Cloudflare Worker)를 하나 만들어 대신 받아 오게 해요. 같은 서버가 기기끼리 할 일을 맞춰 주는 일도 해요.</p>
-    <div class="flow" aria-hidden="true"><span class="box">내 캘린더</span><span class="arr">→</span><span class="box me">내 중계 서버</span><span class="arr">⇄</span><span class="box">아이폰</span><span class="box">아이패드</span></div>
+    <p><b>왜 서버가 필요해요?</b> 브라우저는 캘린더 파일을 직접 받지 못해요. 그래서 <b>나만 쓰는 작은 중계 서버</b>(Cloudflare Worker)를 하나 만들어 대신 받아 오게 해요.</p>
+    <div class="flow" aria-hidden="true"><span class="box">내 캘린더</span><span class="arr">→</span><span class="box me">내 중계 서버</span><span class="arr">→</span><span class="box">브레인덤프</span></div>
     <p>서버는 꼭 <b>각자</b> 만들어요. 다른 사람 서버를 같이 쓰면 할 일이 섞여요.</p>
   </div>
 
@@ -326,10 +326,17 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
     <img class="shot" src="docs/guide-settings.png" alt="앱의 캘린더 설정 화면 예시: 캘린더 이름과 링크, 근무 체크, 중계 서버 주소와 비밀번호" loading="lazy">
   </div>
   <div class="step">
-    <div class="txt"><span class="n">2</span><div><p>오른쪽 위에 <b>synced 시:분</b>이 보이면 연결된 거예요.</p><p class="note"><b>다른 기기</b>에서는 중계 서버 주소와 비밀번호만 넣고 저장하면 돼요. 할 일, 일정, 캘린더 링크와 색이 다 따라와요.</p></div></div>
+    <div class="txt"><span class="n">2</span><div><p>오른쪽 위에 <b>synced 시:분</b>이 보이면 연결된 거예요.</p><p class="note">일정은 앱을 열 때, 다시 온라인이 될 때, 그리고 15분마다 새로 받아요. 캘린더에서 바꾼 내용은 그때 반영돼요. 앱에서 캘린더 일정을 고치지는 않아요.</p></div></div>
     <div class="mock" aria-hidden="true">
       <div class="group"><div class="row"><span style="font-family:var(--font-display);font-size:18px">braindump</span><span class="hl dim" style="color:var(--ink);padding:2px 6px">synced 9:41</span></div></div>
     </div>
+  </div>
+
+  <h3>D. 여러 기기에서 쓰고 싶다면 (선택)</h3>
+  <p class="sub" style="margin-bottom:0">한 기기에서만 쓴다면 건너뛰어도 돼요.</p>
+  <div class="step">
+    <div class="txt"><span class="n">1</span><div><p>다른 기기(예: 아이패드)에서 앱을 열고 settings에 <b>중계 서버 주소</b>와 <b>비밀번호</b>만 넣고 저장해요.</p><p class="note">캘린더 링크를 다시 넣을 필요 없어요. 할 일, 루틴, 직접 넣은 일정, 캘린더 링크와 색이 같은 서버를 통해 자동으로 맞춰져요.</p></div></div>
+    <div class="flow" aria-hidden="true" style="margin-left:40px"><span class="box">아이폰</span><span class="arr">⇄</span><span class="box me">내 중계 서버</span><span class="arr">⇄</span><span class="box">아이패드</span></div>
   </div>
 </section>
 
@@ -339,7 +346,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   <ul class="plain">
     <li><b>비밀번호(TOKEN)는 나만 알아야 해요.</b> 알려 주면 그 사람이 내 할 일을 볼 수 있어요.</li>
     <li>할 일과 링크는 <b>내 기기와 내 중계 서버에만</b> 저장돼요. 만든 사람에게도 전송되지 않아요.</li>
-    <li>동기화를 안 쓴다면 settings의 <b>백업 내보내기</b>로 가끔 백업해 두세요. 브라우저가 저장 공간을 지울 수도 있어요.</li>
+    <li>캘린더 연결을 안 한다면 settings의 <b>백업 내보내기</b>로 가끔 백업해 두세요. 브라우저가 저장 공간을 지울 수도 있어요. 연결했다면 할 일도 내 서버에 같이 보관돼요.</li>
     <li>무료 한도 안에서 쓰도록 만들어져 있어요. 한도를 넘어도 요금은 나가지 않고 그날만 동기화가 멈춰요.</li>
   </ul>
 </section>
