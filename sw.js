@@ -1,7 +1,7 @@
 // Keeps the app openable offline. App files: network first (so updates arrive), cache when offline.
 // Fonts: cache first. Calendar downloads through the relay always go to the network.
-const CACHE = 'braindump-weekly-v19';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const CACHE = 'braindump-weekly-v20';
+const CORE = ['./', './index.html', './guide.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));

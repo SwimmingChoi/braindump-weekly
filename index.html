@@ -342,11 +342,17 @@ body.is-dragging { user-select: none; cursor: grabbing; }
 .st-row { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto auto auto auto; gap: 6px 8px; align-items: center; }
 .st-row input:not([type]), .st-row select, .st-ranges select { border: 1px solid var(--line); background: var(--surface); border-radius: 4px; padding: 6px 8px; font-size: 13px; min-width: 0; }
 .st-row .check { font-size: 12px; white-space: nowrap; }
+.st-row .st-color { width: 28px; height: 28px; padding: 0; border-radius: 50%; background: var(--bc); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--line); cursor: pointer; }
+.st-pal { grid-column: 1 / -1; order: 9; display: flex; flex-wrap: wrap; gap: 10px; padding: 4px 2px 6px; }
+.st-pal[hidden] { display: none; }
+.st-pal button { width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: var(--bc); cursor: pointer; }
+.st-pal button[aria-checked="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
 .st-ranges { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); }
 .st-ranges label { display: inline-flex; align-items: center; gap: 4px; }
 @media (max-width: 600px) {
   .st-row { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line-soft); }
-  .st-row .st-name { flex: 1 1 0; } .st-row .st-color { flex: none; }
+  .st-row .st-name { flex: 1 1 0; } .st-row .st-color { flex: none; align-self: center; }
+  .st-row .st-pal { flex: 1 1 100%; order: 2; }
   .st-row .st-url { flex: 1 1 100%; order: 3; }
   .st-row .check { order: 4; } .st-row .st-del { order: 5; margin-left: auto; }
 }
@@ -484,7 +490,7 @@ body:has(.overlay:not([hidden])) { overflow: hidden; }
 <div id="settings" class="overlay" hidden>
   <div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="st-heading">
     <h3 id="st-heading">캘린더 연결</h3>
-    <p class="hint">.ics 링크를 붙여 넣어요. 아이폰은 캘린더 ⓘ → <b>공개 캘린더</b> 링크, Google은 캘린더 설정의 <b>iCal 형식의 비공개 주소</b>, Outlook은 <b>캘린더 게시</b>의 ICS 링크예요. 인터넷이 될 때만 동기화되고, 오프라인에서는 마지막으로 받은 일정을 보여 줘요. <a href="https://github.com/SwimmingChoi/braindump-weekly#readme" target="_blank" rel="noopener">설정 안내</a></p>
+    <p class="hint">.ics 링크를 붙여 넣어요. 아이폰은 캘린더 ⓘ → <b>공개 캘린더</b> 링크, Google은 캘린더 설정의 <b>iCal 형식의 비공개 주소</b>, Outlook은 <b>캘린더 게시</b>의 ICS 링크예요. 인터넷이 될 때만 동기화되고, 오프라인에서는 마지막으로 받은 일정을 보여 줘요. <a href="guide.html">설정 안내</a></p>
     <div id="st-cals" class="st-cals"></div>
     <div><button class="btn" id="st-add">캘린더 추가</button></div>
     <div class="st-section">
@@ -504,7 +510,7 @@ body:has(.overlay:not([hidden])) { overflow: hidden; }
       <label class="btn file-btn">백업 불러오기<input type="file" id="st-import" accept="application/json,.json"></label></div>
     <p class="err" id="st-err" hidden></p>
     <div class="dialog-actions">
-      <span class="hint">버전 2026-12-08 · 다른 캘린더</span>
+      <span class="hint">버전 2026-12-08 · 설정 안내</span>
       <button class="ghost-btn" id="st-cancel" style="margin-left:auto">닫기</button>
       <button class="primary" id="st-save">저장하고 동기화</button>
     </div>
@@ -524,7 +530,7 @@ body:has(.overlay:not([hidden])) { overflow: hidden; }
       <li>걸리는 시간별로 나눠요. 10분 · 1시간 · 그 이상</li>
       <li>주간 캘린더의 빈 시간에 끌어다 놓거나 자동으로 채워요.</li>
     </ol>
-    <p class="hint">가입 없이 바로 쓸 수 있고, 할 일은 이 기기에만 저장돼요. 캘린더 연결과 기기 간 동기화는 각자 만든 무료 Cloudflare Worker가 있어야 해요. <a href="https://github.com/SwimmingChoi/braindump-weekly#readme" target="_blank" rel="noopener">설정 안내</a></p>
+    <p class="hint">가입 없이 바로 쓸 수 있고, 할 일은 이 기기에만 저장돼요. 캘린더 연결과 기기 간 동기화는 각자 만든 무료 Cloudflare Worker가 있어야 해요. <a href="guide.html">설정 안내</a></p>
     <div class="dialog-actions"><button class="ghost-btn" id="welcome-cal">캘린더 연결</button><button class="primary" id="welcome-go" style="margin-left:auto">시작하기</button></div>
   </div>
 </div>
@@ -1275,7 +1281,8 @@ function renderDraft() {
   $('#st-cals').innerHTML = draft.map((c, i) => `<div class="st-row" data-i="${i}">
     <input class="st-name" id="st-name-${c.id}" value="${esc(c.name)}" aria-label="캘린더 이름" placeholder="이름">
     <input class="st-url" id="st-url-${c.id}" value="${esc(c.url)}" aria-label="공개 캘린더 링크" placeholder="webcal://… 또는 https://….ics" autocomplete="off" autocapitalize="off" spellcheck="false">
-    <select class="st-color" id="st-color-${c.id}" aria-label="색">${PALETTE.map(([nm, ko]) => `<option value="${nm}"${(c.color || '') === nm ? ' selected' : ''}>${ko}</option>`).join('')}</select>
+    <button type="button" class="st-color c-${c.color || 'slate'}" data-color="${c.color || 'slate'}" aria-label="색 바꾸기" aria-expanded="false"></button>
+    <div class="st-pal" role="radiogroup" aria-label="색" hidden>${PALETTE.map(([nm, ko]) => `<button type="button" role="radio" class="c-${nm}" data-pick="${nm}" title="${ko}" aria-label="${ko}" aria-checked="${(c.color || 'slate') === nm}"></button>`).join('')}</div>
     <label class="check"><input type="checkbox" class="st-work" id="st-work-${c.id}" ${c.work ? 'checked' : ''}> 근무</label>
     <label class="check"><input type="checkbox" class="st-hide" id="st-hide-${c.id}" ${c.hidden ? 'checked' : ''}> 숨기기</label>
     <button class="st-del link-btn" data-del="${i}">빼기</button></div>`).join('');
@@ -1284,9 +1291,20 @@ function readDraft() {
   document.querySelectorAll('.st-row').forEach((row) => {
     const c = draft[+row.dataset.i];
     c.name = row.querySelector('.st-name').value.trim(); c.url = row.querySelector('.st-url').value.trim(); c.work = row.querySelector('.st-work').checked;
-    c.color = row.querySelector('.st-color').value; c.hidden = row.querySelector('.st-hide').checked;
+    c.color = row.querySelector('.st-color').dataset.color; c.hidden = row.querySelector('.st-hide').checked;
   });
 }
+$('#st-cals').addEventListener('click', (e) => {
+  const row = e.target.closest('.st-row'); if (!row) return;
+  const sw = row.querySelector('.st-color'), pal = row.querySelector('.st-pal');
+  if (e.target === sw) { pal.hidden = !pal.hidden; sw.setAttribute('aria-expanded', String(!pal.hidden)); return; }
+  const pick = e.target.closest('[data-pick]')?.dataset.pick;
+  if (pick) {
+    sw.className = `st-color c-${pick}`; sw.dataset.color = pick;
+    pal.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.pick === pick)));
+    pal.hidden = true; sw.setAttribute('aria-expanded', 'false'); return;
+  }
+});
 $('#st-cals').addEventListener('click', (e) => { const i = e.target.closest('[data-del]')?.dataset.del; if (i != null) { readDraft(); draft.splice(+i, 1); renderDraft(); } });
 $('#st-add').onclick = () => { readDraft(); draft.push({ id: uid(), name: '', url: '', work: false, color: calColor(draft.map((c) => c.color)) }); renderDraft(); };
 $('#st-cancel').onclick = () => { $('#settings').hidden = true; };

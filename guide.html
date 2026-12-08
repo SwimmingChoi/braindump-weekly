@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>설정 안내 · 브레인덤프 위클리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+:root {
+  --bg: #ffffff; --surface: #ffffff; --surface-2: #f6f6f4;
+  --ink: #222222; --muted: #6a6a6a; --faint: #9a9a9a; --line: #d8d8d8; --line-soft: #ececec;
+  --hl: #c4473a; --hl-soft: rgba(196, 71, 58, .08); --on: #34c759;
+  --font-display: "EB Garamond", "Gowun Batang", "AppleMyungjo", Georgia, serif;
+  --font-body: "Gowun Batang", "AppleMyungjo", "Nanum Myeongjo", serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141414; --surface: #1b1b1b; --surface-2: #222222;
+  --ink: #e8e6e1; --muted: #a3a19c; --faint: #75736f; --line: #3a3a3a; --line-soft: #2a2a2a;
+  --hl: #ef6f5f; --hl-soft: rgba(239, 111, 95, .12); --on: #30d158; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #141414; --surface: #1b1b1b; --surface-2: #222222;
+  --ink: #e8e6e1; --muted: #a3a19c; --faint: #75736f; --line: #3a3a3a; --line-soft: #2a2a2a;
+  --hl: #ef6f5f; --hl-soft: rgba(239, 111, 95, .12); --on: #30d158; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); line-height: 1.65; font-size: 15px; }
+.page { max-width: 880px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top, 0px)) 16px 64px; }
+a { color: inherit; text-underline-offset: 3px; }
+code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .88em; background: var(--surface-2); padding: 1px 5px; border-radius: 3px; word-break: break-all; }
+
+header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--ink); padding-bottom: 14px; gap: 12px; }
+header h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 34px; line-height: 1; }
+header h1 small { display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+.back { font-family: var(--font-display); font-size: 17px; white-space: nowrap; }
+
+.lead { font-size: 16px; margin: 26px 0 18px; }
+.toc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 8px; padding: 0; list-style: none; }
+.toc a { display: block; height: 100%; text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+.toc a:hover { border-color: var(--ink); }
+.toc b { display: block; font-weight: 700; }
+.toc span { font-size: 12.5px; color: var(--muted); }
+
+section { margin-top: 56px; scroll-margin-top: 16px; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 28px; margin: 0 0 4px; display: flex; gap: 12px; align-items: baseline; }
+h2 .no { font-size: 15px; color: var(--muted); font-style: italic; }
+.sub { color: var(--muted); margin: 0 0 22px; font-size: 14px; }
+h3 { font-size: 16px; margin: 34px 0 6px; }
+
+.step { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px 28px; align-items: start; padding: 20px 0; border-top: 1px solid var(--line-soft); }
+.step:first-of-type { border-top: 0; }
+.step .txt { display: flex; gap: 14px; }
+.step .n { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--ink); display: grid; place-items: center; font-family: var(--font-display); font-size: 15px; line-height: 1; }
+.step p { margin: 2px 0 0; }
+.step .note { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+.callout { border-left: 2px solid var(--ink); background: var(--surface-2); padding: 12px 16px; margin: 18px 0; font-size: 14px; }
+.callout p { margin: 0; } .callout p + p { margin-top: 6px; }
+.fig-note { font-size: 12px; color: var(--faint); margin: 6px 0 0; }
+
+/* flow diagram */
+.flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 6px; font-family: var(--font-ui); font-size: 13px; }
+.flow .box { border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; background: var(--surface); }
+.flow .box.me { border-color: var(--ink); font-weight: 600; }
+.flow .arr { color: var(--faint); }
+
+/* platform switch */
+.switch { display: inline-flex; border: 1px solid var(--ink); border-radius: 6px; overflow: hidden; margin: 4px 0 4px; }
+.switch button { border: 0; background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; padding: 8px 18px; cursor: pointer; }
+.switch button + button { border-left: 1px solid var(--ink); }
+.switch button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.plat[hidden] { display: none; }
+
+/* example screens (drawn, not real screenshots) */
+.mock { font-family: var(--font-ui); font-size: 13px; line-height: 1.4; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px; padding: 10px; width: 100%; max-width: 320px; }
+.mock.phone { border-radius: 26px; padding: 14px 10px 12px; }
+.mock .bar { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line-soft); border-radius: 8px; padding: 6px 10px; color: var(--muted); font-size: 12px; margin-bottom: 8px; overflow: hidden; white-space: nowrap; }
+.mock .bar::before { content: ""; flex: none; width: 34px; height: 8px; background: radial-gradient(circle, var(--line) 3.5px, transparent 4px) 0 0 / 12px 8px repeat-x; }
+.mock.phone .bar::before { display: none; }
+.mock .title { font-weight: 700; font-size: 16px; margin: 2px 4px 8px; }
+.mock .group { background: var(--surface); border-radius: 10px; overflow: hidden; }
+.mock .group + .group { margin-top: 8px; }
+.mock .cap { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 10px 6px 4px; }
+.mock .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; border-top: 1px solid var(--line-soft); min-height: 38px; }
+.mock .row:first-child { border-top: 0; }
+.mock .row .dim { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.mock .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
+.mock .tog { flex: none; width: 38px; height: 22px; border-radius: 11px; background: var(--on); position: relative; }
+.mock .tog::after { content: ""; position: absolute; right: 2px; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+.mock .btn { flex: none; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 4px 10px; font-size: 12px; }
+.mock .btn.dark { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.mock .field { display: block; padding: 8px 12px; border-top: 1px solid var(--line-soft); }
+.mock .field:first-child { border-top: 0; }
+.mock .field small { display: block; color: var(--muted); font-size: 11px; }
+.mock .field span { display: block; border: 1px solid var(--line); border-radius: 5px; padding: 4px 8px; margin-top: 3px; min-height: 26px; background: var(--surface-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mock .split { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; }
+.mock .side { background: var(--surface); border-radius: 8px; padding: 6px; font-size: 12px; }
+.mock .side div { padding: 5px 6px; border-radius: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mock .menu { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.12); padding: 4px; font-size: 12px; }
+.mock .menu div { padding: 6px 8px; border-radius: 5px; }
+.mock .tools { display: flex; justify-content: space-around; align-items: center; background: var(--surface); border-radius: 12px; padding: 8px 4px; margin-top: 10px; color: var(--muted); font-size: 16px; }
+.mock .tools svg { width: 20px; height: 20px; display: block; }
+.mock .page-body { background: var(--surface); border-radius: 10px; height: 120px; padding: 12px; color: var(--faint); font-size: 12px; }
+.mock .sheet { background: var(--surface); border-radius: 14px; padding: 6px; }
+.mock .hl { outline: 2px solid var(--hl); outline-offset: -2px; background: var(--hl-soft); border-radius: 6px; }
+.mock .pin { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--hl); color: #fff; font-size: 11px; font-weight: 700; flex: none; }
+.shot { display: block; width: 100%; max-width: 320px; border: 1px solid var(--line); border-radius: 16px; }
+
+ul.plain { padding-left: 20px; margin: 8px 0 0; } ul.plain li + li { margin-top: 6px; }
+footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 720px) {
+  .toc { grid-template-columns: minmax(0, 1fr); }
+  .step { grid-template-columns: minmax(0, 1fr); }
+  .step .mock, .step .shot { margin-left: 40px; max-width: calc(100% - 40px); }
+  header h1 { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <h1>braindump<small>설정 안내</small></h1>
+  <a class="back" href="./">← 앱으로</a>
+</header>
+
+<p class="lead">할 일 정리, 직접 넣는 일정, 루틴은 <b>설정 없이 바로</b> 쓸 수 있어요. 아래는 필요할 때만 하면 돼요.</p>
+<ul class="toc">
+  <li><a href="#home"><b>홈 화면에 추가</b><span>앱처럼 열기 · 1분</span></a></li>
+  <li><a href="#calendar"><b>캘린더 · 동기화 연결</b><span>내 일정 불러오기, 기기끼리 맞추기 · 15분</span></a></li>
+  <li><a href="#notes"><b>꼭 알아 둘 것</b><span>비밀번호, 백업</span></a></li>
+</ul>
+
+<!-- ============ 1. home screen ============ -->
+<section id="home">
+  <h2><span class="no">i.</span>홈 화면에 추가</h2>
+  <p class="sub">아이폰 · 아이패드 Safari 기준이에요. 추가하면 주소창 없이 열리고, 인터넷이 없어도 열려요.</p>
+
+  <div class="step">
+    <div class="txt"><span class="n">1</span><div><p>Safari로 앱을 열고 아래쪽 <b>공유 버튼</b>을 눌러요.</p><p class="note">공유 버튼이 안 보이면 <b>⋯</b>를 먼저 눌러요.</p></div></div>
+    <div class="mock phone" aria-hidden="true">
+      <div class="page-body">braindump · weekly</div>
+      <div class="tools">
+        <span>‹</span><span>›</span>
+        <span class="hl" style="padding:4px 6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></span>
+        <span>⧉</span><span>⋯</span>
+      </div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="txt"><span class="n">2</span><div><p><b>홈 화면에 추가</b> → <b>추가</b>를 눌러요. 이제 홈 화면의 <b>브레인덤프</b> 아이콘으로 열어요.</p><p class="note">홈 화면 앱과 Safari는 저장 공간이 따로예요. 동기화를 안 쓴다면 한쪽에서만 쓰세요.</p></div></div>
+    <div class="mock phone" aria-hidden="true">
+      <div class="sheet">
+        <div class="group">
+          <div class="row">복사 <span class="dim">⧉</span></div>
+          <div class="row">읽기 목록에 추가 <span class="dim">◎</span></div>
+          <div class="row hl"><b>홈 화면에 추가</b> <span class="pin">✓</span></div>
+          <div class="row">즐겨찾기에 추가 <span class="dim">☆</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. calendar + sync ============ -->
+<section id="calendar">
+  <h2><span class="no">ii.</span>캘린더 · 동기화 연결</h2>
+  <p class="sub">처음 한 번만 해요. 무료이고, 카드 등록도 필요 없어요.</p>
+
+  <div class="callout">
+    <p><b>왜 서버가 필요해요?</b> 브라우저는 캘린더 파일을 직접 받지 못해요. 그래서 <b>나만 쓰는 작은 중계 서버</b>(Cloudflare Worker)를 하나 만들어 대신 받아 오게 해요. 같은 서버가 기기끼리 할 일을 맞춰 주는 일도 해요.</p>
+    <div class="flow" aria-hidden="true"><span class="box">내 캘린더</span><span class="arr">→</span><span class="box me">내 중계 서버</span><span class="arr">⇄</span><span class="box">아이폰</span><span class="box">아이패드</span></div>
+    <p>서버는 꼭 <b>각자</b> 만들어요. 다른 사람 서버를 같이 쓰면 할 일이 섞여요.</p>
+  </div>
+
+  <h3>A. 캘린더 링크 복사하기</h3>
+  <p class="sub" style="margin-bottom:10px">가져올 캘린더마다 반복해요. <code>.ics</code> 링크를 주는 캘린더면 무엇이든 돼요.</p>
+  <div class="switch" role="group" aria-label="캘린더 종류">
+    <button type="button" data-plat="apple" aria-pressed="true">아이폰</button>
+    <button type="button" data-plat="google" aria-pressed="false">Google</button>
+    <button type="button" data-plat="outlook" aria-pressed="false">Outlook</button>
+  </div>
+
+  <div class="plat" data-plat-pane="apple">
+    <div class="step">
+      <div class="txt"><span class="n">1</span><div><p>아이폰 <b>캘린더</b> 앱 → 아래 가운데 <b>캘린더</b> → 가져올 캘린더 옆 <b>ⓘ</b>를 눌러요.</p></div></div>
+      <div class="mock phone" aria-hidden="true">
+        <div class="title">캘린더</div>
+        <div class="cap">iCloud</div>
+        <div class="group">
+          <div class="row"><span><span class="dot" style="background:#D9B13B"></span>개인</span><span class="hl pin">i</span></div>
+          <div class="row"><span><span class="dot" style="background:#8E9A72"></span>직장</span><span class="dim">ⓘ</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="txt"><span class="n">2</span><div><p><b>공개 캘린더</b>를 켜고, 아래 <b>링크 공유…</b> → <b>복사</b>를 눌러요.</p><p class="note"><code>webcal://p…-caldav.icloud.com/published/…</code> 같은 주소가 복사돼요.</p></div></div>
+      <div class="mock phone" aria-hidden="true">
+        <div class="title">캘린더 편집</div>
+        <div class="group"><div class="row">개인</div></div>
+        <div class="group">
+          <div class="row hl">공개 캘린더 <span class="tog"></span></div>
+          <div class="row hl" style="margin-top:2px"><span style="color:#0a84ff">링크 공유…</span><span class="pin">2</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="plat" data-plat-pane="google" hidden>
+    <div class="step">
+      <div class="txt"><span class="n">1</span><div><p>컴퓨터 브라우저에서 <b>calendar.google.com</b>을 열어요. 왼쪽 캘린더 이름 옆 <b>⋮</b> → <b>설정 및 공유</b>.</p><p class="note">Google 캘린더 앱에서는 이 메뉴가 없어서 웹에서 해요.</p></div></div>
+      <div class="mock" aria-hidden="true">
+        <div class="bar">calendar.google.com</div>
+        <div class="split">
+          <div class="side"><div style="color:var(--muted)">내 캘린더</div><div class="hl"><span class="dot" style="background:#7F98AD"></span>개인 ⋮</div><div><span class="dot" style="background:#8E9A72"></span>업무</div></div>
+          <div class="menu"><div>이 캘린더만 표시</div><div>목록에서 숨기기</div><div class="hl"><b>설정 및 공유</b></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="txt"><span class="n">2</span><div><p>아래로 내려 <b>캘린더 통합</b>의 <b>iCal 형식의 비공개 주소</b>를 복사해요.</p><p class="note">"공개 주소"가 아니라 <b>비공개 주소</b>예요. 캘린더를 공개로 바꿀 필요가 없어요.</p></div></div>
+      <div class="mock" aria-hidden="true">
+        <div class="bar">calendar.google.com/calendar/u/0/r/settings</div>
+        <div class="group">
+          <div class="row"><b>캘린더 통합</b></div>
+          <div class="field"><small>공개 주소(iCal 형식)</small><span style="color:var(--faint)">캘린더를 공개해야 쓸 수 있어요</span></div>
+          <div class="field hl"><small><b style="color:var(--ink)">iCal 형식의 비공개 주소</b></small><span>https://calendar.google.com/calendar/ical/…/private-…/basic.ics</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="plat" data-plat-pane="outlook" hidden>
+    <div class="step">
+      <div class="txt"><span class="n">1</span><div><p>브라우저에서 Outlook을 열고 <b>설정(⚙)</b> → <b>캘린더</b> → <b>공유 캘린더</b>로 가요.</p><p class="note">회사 계정은 관리자가 막아 두었을 수 있어요.</p></div></div>
+      <div class="mock" aria-hidden="true">
+        <div class="bar">outlook.office.com</div>
+        <div class="split">
+          <div class="side"><div>일반</div><div>메일</div><div class="hl"><b>캘린더</b></div></div>
+          <div class="side"><div>보기</div><div>이벤트 및 초대</div><div class="hl"><b>공유 캘린더</b></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="txt"><span class="n">2</span><div><p><b>캘린더 게시</b>에서 캘린더와 <b>모든 세부 정보 보기</b>를 고르고 <b>게시</b>. 나온 링크 중 <b>ICS</b> 링크를 복사해요.</p></div></div>
+      <div class="mock" aria-hidden="true">
+        <div class="group">
+          <div class="row"><b>캘린더 게시</b></div>
+          <div class="row"><span class="btn">캘린더 ▾</span><span class="btn">모든 세부 정보 보기 ▾</span><span class="btn dark hl">게시</span></div>
+          <div class="field"><small>HTML</small><span style="color:var(--faint)">https://outlook.office365.com/…/calendar.html</span></div>
+          <div class="field hl"><small><b style="color:var(--ink)">ICS</b></small><span>https://outlook.office365.com/…/calendar.ics</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="callout" style="margin-top:8px">이 링크는 주소를 아는 사람이면 누구나 일정을 볼 수 있어요. 다른 곳에 올리지 마세요. 필요 없어지면 공유를 끄거나(아이폰 · Outlook) 비공개 주소를 재설정(Google)하면 예전 링크가 막혀요.</p>
+
+  <h3>B. 내 중계 서버 만들기</h3>
+  <p class="sub">GitHub와 Cloudflare 계정이 필요해요(둘 다 무료). 휴대폰 브라우저로도 할 수 있어요.</p>
+
+  <div class="step">
+    <div class="txt"><span class="n">1</span><div><p><a href="https://github.com/SwimmingChoi/braindump-weekly" target="_blank" rel="noopener">이 프로젝트의 GitHub 페이지</a>에서 <b>Fork</b> → <b>Create fork</b>를 눌러 내 계정으로 복사해요.</p><p class="note">서버 코드를 내 계정에서 가져가 배포하기 위해서예요. 고칠 건 없어요.</p></div></div>
+    <div class="mock" aria-hidden="true">
+      <div class="bar">github.com/SwimmingChoi/braindump-weekly</div>
+      <div class="group"><div class="row"><b>braindump-weekly</b><span style="display:flex;gap:6px"><span class="btn">Watch</span><span class="btn hl">⑂ Fork</span><span class="btn">☆ Star</span></span></div></div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="txt"><span class="n">2</span><div><p><a href="https://dash.cloudflare.com" target="_blank" rel="noopener">dash.cloudflare.com</a>에 가입하고 <b>Workers &amp; Pages</b> → <b>Create</b> → <b>Create Worker</b>. 이름을 <code>braindump-cal</code>로 하고 <b>Deploy</b>.</p><p class="note">메뉴 이름은 Cloudflare가 가끔 바꿔요. 회사망에서 막히면 휴대폰 데이터로 접속해요.</p></div></div>
+    <div class="mock" aria-hidden="true">
+      <div class="bar">dash.cloudflare.com</div>
+      <div class="split">
+        <div class="side"><div>Account Home</div><div class="hl"><b>Workers &amp; Pages</b></div><div>R2</div></div>
+        <div class="group"><div class="field"><small>Worker name</small><span>braindump-cal</span></div><div class="row" style="justify-content:flex-end"><span class="btn dark hl">Deploy</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="txt"><span class="n">3</span><div><p>만든 Worker → <b>Settings</b> → <b>Build</b> → <b>Connect</b>. GitHub를 허용하고 아래처럼 넣어요.</p><ul class="plain note"><li>저장소: Fork한 <code>내아이디/braindump-weekly</code>, 브랜치 <code>main</code></li><li>Root directory: <code>/worker</code></li><li>Build command: 비워 두기</li><li>Deploy command: <code>npx wrangler deploy</code></li></ul></div></div>
+    <div class="mock" aria-hidden="true">
+      <div class="bar">Settings › Build</div>
+      <div class="group">
+        <div class="field"><small>Git repository</small><span>내아이디/braindump-weekly · main</span></div>
+        <div class="field hl"><small>Root directory</small><span>/worker</span></div>
+        <div class="field"><small>Build command</small><span></span></div>
+        <div class="field hl"><small>Deploy command</small><span>npx wrangler deploy</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="txt"><span class="n">4</span><div><p>배포가 끝나면 <b>Settings</b> → <b>Variables and Secrets</b> → <b>Add</b>. 종류는 <b>Secret</b>, 이름은 <code>TOKEN</code>, 값은 내가 정한 비밀번호예요.</p><p class="note">이 비밀번호는 앱에 한 번 넣어야 하니 따로 적어 둬요.</p></div></div>
+    <div class="mock" aria-hidden="true">
+      <div class="bar">Settings › Variables and Secrets</div>
+      <div class="group">
+        <div class="field"><small>Type</small><span>Secret</span></div>
+        <div class="field hl"><small>Variable name</small><span>TOKEN</span></div>
+        <div class="field"><small>Value</small><span>••••••••••</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="txt"><span class="n">5</span><div><p>Worker 첫 화면에 보이는 주소를 복사해요. 이게 <b>중계 서버 주소</b>예요.</p></div></div>
+    <div class="mock" aria-hidden="true">
+      <div class="bar">Workers &amp; Pages › braindump-cal</div>
+      <div class="group"><div class="row hl"><span class="dim" style="color:var(--ink)">braindump-cal.<i>내이름</i>.workers.dev</span><span class="btn">복사</span></div></div>
+    </div>
+  </div>
+  <p class="callout">이 사이트(swimmingchoi.github.io)에서 앱을 쓴다면 더 고칠 건 없어요. Fork한 저장소에서 GitHub Pages를 켜서 내 주소로 쓴다면, <code>worker/wrangler.jsonc</code>의 <code>ALLOW_ORIGIN</code>을 <code>https://내아이디.github.io</code>로 바꿔요.</p>
+
+  <h3>C. 앱에 넣기</h3>
+  <div class="step">
+    <div class="txt"><span class="n">1</span><div><p>앱 오른쪽 위 <b>settings</b>를 눌러요.</p>
+      <ul class="plain note">
+        <li>캘린더마다 <b>이름</b>과 A에서 복사한 <b>링크</b>를 넣어요. 더 있으면 <b>캘린더 추가</b>.</li>
+        <li>회사 캘린더는 <b>근무</b>에 체크해요. 자동 배치 때 근무 시간에 넣어 줘요.</li>
+        <li>아래에 <b>중계 서버 주소</b>와 <b>비밀번호</b>를 넣고 <b>저장하고 동기화</b>.</li>
+      </ul>
+      <p class="note">캘린더 색은 추가한 순서대로 자동으로 정해져요. 색 동그라미를 누르면 바꿀 수 있어요.</p></div></div>
+    <img class="shot" src="docs/guide-settings.png" alt="앱의 캘린더 설정 화면 예시: 캘린더 이름과 링크, 근무 체크, 중계 서버 주소와 비밀번호" loading="lazy">
+  </div>
+  <div class="step">
+    <div class="txt"><span class="n">2</span><div><p>오른쪽 위에 <b>synced 시:분</b>이 보이면 연결된 거예요.</p><p class="note"><b>다른 기기</b>에서는 중계 서버 주소와 비밀번호만 넣고 저장하면 돼요. 할 일, 일정, 캘린더 링크와 색이 다 따라와요.</p></div></div>
+    <div class="mock" aria-hidden="true">
+      <div class="group"><div class="row"><span style="font-family:var(--font-display);font-size:18px">braindump</span><span class="hl dim" style="color:var(--ink);padding:2px 6px">synced 9:41</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. notes ============ -->
+<section id="notes">
+  <h2><span class="no">iii.</span>꼭 알아 둘 것</h2>
+  <ul class="plain">
+    <li><b>비밀번호(TOKEN)는 나만 알아야 해요.</b> 알려 주면 그 사람이 내 할 일을 볼 수 있어요.</li>
+    <li>할 일과 링크는 <b>내 기기와 내 중계 서버에만</b> 저장돼요. 만든 사람에게도 전송되지 않아요.</li>
+    <li>동기화를 안 쓴다면 settings의 <b>백업 내보내기</b>로 가끔 백업해 두세요. 브라우저가 저장 공간을 지울 수도 있어요.</li>
+    <li>무료 한도 안에서 쓰도록 만들어져 있어요. 한도를 넘어도 요금은 나가지 않고 그날만 동기화가 멈춰요.</li>
+  </ul>
+</section>
+
+<footer><span>그림은 이해를 돕는 예시예요. 실제 화면과 조금 다를 수 있어요.</span><a href="./">← 앱으로</a></footer>
+</div>
+<script>
+document.querySelectorAll('[data-plat]').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-plat]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  document.querySelectorAll('[data-plat-pane]').forEach((p) => { p.hidden = p.dataset.platPane !== b.dataset.plat; });
+}));
+</script>
+</body>
+</html>
