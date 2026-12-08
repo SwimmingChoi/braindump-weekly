@@ -1231,7 +1231,7 @@ function showExt(id) {
 
 // ---------- calendar sync ----------
 // Public calendar relay (relay/worker.js, run by the app's author): used when no relay of your own is set.
-const PUBLIC_RELAY = '';
+const PUBLIC_RELAY = 'https://braindump-relay.syung98.workers.dev';
 const calRelay = () => (state.relay.url.trim() ? { url: state.relay.url.trim(), token: state.relay.token } : { url: PUBLIC_RELAY, token: '' });
 // Online: download each calendar's public .ics through the relay. Offline (or relay down): keep showing the last download.
 let syncing = false;
