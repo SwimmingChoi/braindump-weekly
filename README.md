@@ -3,6 +3,16 @@
 할 일을 쏟아내고(브레인 덤프), 걸리는 시간별로 나눈 뒤, 주간 캘린더의 빈 시간에 넣는 플래너예요.
 아이폰·아이패드 홈 화면에 추가하면 앱처럼 열리고, **인터넷이 없어도** 쓸 수 있어요.
 
+![데스크톱 화면](docs/desktop.png)
+
+<p>
+<img src="docs/phone-list.png" width="32%" alt="휴대폰 할 일 탭">
+<img src="docs/phone-calendar.png" width="32%" alt="휴대폰 캘린더 탭">
+<img src="docs/phone-routine.png" width="32%" alt="휴대폰 루틴 탭">
+</p>
+
+<sub>화면의 할 일과 일정은 예시 데이터예요.</sub>
+
 - 바로 써 보기: https://swimmingchoi.github.io/braindump-weekly/ (설치·가입 없이 할 일 정리와 직접 넣는 일정, 루틴은 다 돼요)
 - 할 일과 설정은 **내 기기 안에만** 저장돼요. 만든 사람을 포함해 누구에게도 전송되지 않아요.
 - Apple 캘린더 연결과 기기 간 동기화만 **각자의 Cloudflare Worker**(무료)가 필요해요. 아래 안내를 따라 하면 돼요.
@@ -80,4 +90,9 @@ Fork한 저장소에서 [`worker/wrangler.jsonc`](worker/wrangler.jsonc)의 `ALL
 | `index.html` | 앱 전체 (화면, 저장, .ics 읽기와 반복 일정 계산) |
 | `sw.js` | 오프라인에서도 열리게 하는 서비스 워커 |
 | `manifest.webmanifest`, `*.png` | 홈 화면 앱 이름과 아이콘 |
+| `docs/` | README 스크린샷 |
 | `worker/worker.js` | Cloudflare Worker: iCloud 캘린더 중계 + 기기 간 동기화 저장소 |
+
+## 라이선스
+
+[MIT](LICENSE)

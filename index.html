@@ -365,6 +365,7 @@ body.is-dragging { user-select: none; cursor: grabbing; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .check { display: flex; align-items: center; gap: 7px; font-size: 13px; }
 .check input { accent-color: var(--ink); }
+.welcome-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
 .dialog .err { color: var(--danger); font-size: 12.5px; margin: 0; }
 .dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .dialog-actions button, .btn, .primary, .outline-btn, .text-btn, .more-acts button { white-space: nowrap; }
@@ -503,7 +504,7 @@ body:has(.overlay:not([hidden])) { overflow: hidden; }
       <label class="btn file-btn">백업 불러오기<input type="file" id="st-import" accept="application/json,.json"></label></div>
     <p class="err" id="st-err" hidden></p>
     <div class="dialog-actions">
-      <span class="hint">버전 2026-12-08 · 팔레트</span>
+      <span class="hint">버전 2026-12-08 · 첫 안내</span>
       <button class="ghost-btn" id="st-cancel" style="margin-left:auto">닫기</button>
       <button class="primary" id="st-save">저장하고 동기화</button>
     </div>
@@ -513,6 +514,18 @@ body:has(.overlay:not([hidden])) { overflow: hidden; }
   <div class="dialog wide" role="dialog" aria-modal="true" aria-label="루틴 기록">
     <div class="rec" id="record-body"></div>
     <div class="dialog-actions"><button class="ghost-btn" id="record-close" style="margin-left:auto">닫기</button></div>
+  </div>
+</div>
+<div id="welcome" class="overlay" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="welcome-h">
+    <h3 id="welcome-h">braindump weekly</h3>
+    <ol class="welcome-steps">
+      <li>할 일을 생각나는 대로 쏟아내요.</li>
+      <li>걸리는 시간별로 나눠요. 10분 · 1시간 · 그 이상</li>
+      <li>주간 캘린더의 빈 시간에 끌어다 놓거나 자동으로 채워요.</li>
+    </ol>
+    <p class="hint">가입 없이 바로 쓸 수 있고, 할 일은 이 기기에만 저장돼요. Apple 캘린더 연결과 기기 간 동기화는 각자 만든 무료 Cloudflare Worker가 있어야 해요. <a href="https://github.com/SwimmingChoi/braindump-weekly#readme" target="_blank" rel="noopener">설정 안내</a></p>
+    <div class="dialog-actions"><button class="ghost-btn" id="welcome-cal">캘린더 연결</button><button class="primary" id="welcome-go" style="margin-left:auto">시작하기</button></div>
   </div>
 </div>
 <div id="toast" class="toast" hidden><span id="toast-msg"></span><button id="toast-undo">되돌리기</button></div>
@@ -1724,6 +1737,16 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) sync
 sync = idleSync();
 const deduped = dedupeCals();
 render();
+// first visit with nothing set up: a short welcome
+const WELCOMED = 'braindump-weekly-welcomed';
+const seen = () => { try { return !!localStorage.getItem(WELCOMED); } catch { return true; } };
+const blank = !state.relay.url && !Object.keys(state.cals).length && !state.tasks.length && !state.blocks.length && !state.routines.length;
+if (blank && !seen()) $('#welcome').hidden = false;
+const closeWelcome = () => { $('#welcome').hidden = true; try { localStorage.setItem(WELCOMED, '1'); } catch {} };
+$('#welcome-go').onclick = closeWelcome;
+$('#welcome-cal').onclick = () => { closeWelcome(); openSettings(); };
+$('#welcome').addEventListener('click', (e) => { if (e.target.id === 'welcome') closeWelcome(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#welcome').hidden) closeWelcome(); });
 stamp(); showSaved();
 if (deduped) save();
 navigator.storage?.persist?.().catch(() => {});
