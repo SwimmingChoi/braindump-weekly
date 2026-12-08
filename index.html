@@ -22,8 +22,7 @@
 :root {
   --bg: #ffffff; --surface: #ffffff; --surface-2: #f6f6f4;
   --ink: #222222; --muted: #6a6a6a; --faint: #9a9a9a; --line: #d8d8d8; --line-soft: #ececec; --rule: #222222;
-  --a-red: #FF3B30; --a-orange: #FF9500; --a-yellow: #E0B400; --a-green: #34C759; --a-blue: #007AFF; --a-purple: #AF52DE; --a-brown: #A2845E;
-  --a-butter: #D9B13B; --a-sage: #8E9A72; --a-rose: #C27A70;
+  --a-butter: #D9B13B; --a-sage: #8E9A72; --a-rose: #C27A70; --a-mist: #7F98AD; --a-lavender: #9C8DB3; --a-clay: #B98A5E; --a-teal: #6E9C97; --a-plum: #A2748E; --a-slate: #8A8F98;
   --danger: #b4322a; --now: #c4473a;
   --font-display: "EB Garamond", "Gowun Batang", "AppleMyungjo", Georgia, serif;
   --font-body: "Gowun Batang", "AppleMyungjo", "Nanum Myeongjo", serif;
@@ -32,23 +31,21 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #141414; --surface: #141414; --surface-2: #1d1d1d;
   --ink: #e8e6e1; --muted: #a3a19c; --faint: #75736f; --line: #3a3a3a; --line-soft: #262626; --rule: #e8e6e1;
-  --a-red: #FF453A; --a-orange: #FF9F0A; --a-yellow: #FFD60A; --a-green: #30D158; --a-blue: #0A84FF; --a-purple: #BF5AF2; --a-brown: #AC8E68;
-  --a-butter: #E2BE52; --a-sage: #A3AF88; --a-rose: #D38C82;
+  --a-butter: #E2BE52; --a-sage: #A3AF88; --a-rose: #D38C82; --a-mist: #97AEC2; --a-lavender: #B2A4C8; --a-clay: #CC9E74; --a-teal: #86B2AD; --a-plum: #B98AA4; --a-slate: #A2A7B0;
   --danger: #ef7d72; --now: #ef6f5f;
   color-scheme: dark;
 } }
 :root[data-theme="dark"] {
   --bg: #141414; --surface: #141414; --surface-2: #1d1d1d;
   --ink: #e8e6e1; --muted: #a3a19c; --faint: #75736f; --line: #3a3a3a; --line-soft: #262626; --rule: #e8e6e1;
-  --a-red: #FF453A; --a-orange: #FF9F0A; --a-yellow: #FFD60A; --a-green: #30D158; --a-blue: #0A84FF; --a-purple: #BF5AF2; --a-brown: #AC8E68;
-  --a-butter: #E2BE52; --a-sage: #A3AF88; --a-rose: #D38C82;
+  --a-butter: #E2BE52; --a-sage: #A3AF88; --a-rose: #D38C82; --a-mist: #97AEC2; --a-lavender: #B2A4C8; --a-clay: #CC9E74; --a-teal: #86B2AD; --a-plum: #B98AA4; --a-slate: #A2A7B0;
   --danger: #ef7d72; --now: #ef6f5f;
   color-scheme: dark;
 }
 /* one class per calendar color; blocks, tags and pickers derive their tints from --bc */
-.c-red { --bc: var(--a-red); } .c-orange { --bc: var(--a-orange); } .c-yellow { --bc: var(--a-yellow); } .c-green { --bc: var(--a-green); }
-.c-blue { --bc: var(--a-blue); } .c-purple { --bc: var(--a-purple); } .c-brown { --bc: var(--a-brown); }
 .c-butter { --bc: var(--a-butter); } .c-sage { --bc: var(--a-sage); } .c-rose { --bc: var(--a-rose); }
+.c-mist { --bc: var(--a-mist); } .c-lavender { --bc: var(--a-lavender); } .c-clay { --bc: var(--a-clay); }
+.c-teal { --bc: var(--a-teal); } .c-plum { --bc: var(--a-plum); } .c-slate { --bc: var(--a-slate); }
 [class*="c-"] { --bi: color-mix(in srgb, var(--bc) 55%, var(--ink)); }
 
 * { box-sizing: border-box; }
@@ -506,7 +503,7 @@ body:has(.overlay:not([hidden])) { overflow: hidden; }
       <label class="btn file-btn">백업 불러오기<input type="file" id="st-import" accept="application/json,.json"></label></div>
     <p class="err" id="st-err" hidden></p>
     <div class="dialog-actions">
-      <span class="hint">버전 2026-12-01 · 루틴</span>
+      <span class="hint">버전 2026-12-08 · 팔레트</span>
       <button class="ghost-btn" id="st-cancel" style="margin-left:auto">닫기</button>
       <button class="primary" id="st-save">저장하고 동기화</button>
     </div>
@@ -530,20 +527,18 @@ const SIZES = {
   m: { label: '30분 ~ 1시간', dur: 60, chip: '1시간', empty: '비어 있어요.' },
   l: { label: '1시간 이상', dur: 120, chip: '1시간+', empty: '비어 있어요.' },
 };
-// iPhone Calendar's built-in colors
-const APPLE = [['butter', '버터'], ['sage', '세이지'], ['rose', '로즈'], ['red', '빨간색'], ['orange', '주황색'], ['yellow', '노란색'], ['green', '초록색'], ['blue', '파란색'], ['purple', '보라색'], ['brown', '갈색']];
-// colors these calendars use on the iPhone
-const MY_COLORS = [[/^개인/, 'butter'], [/직장/, 'sage'], [/🐻|❤/, 'rose']];
-const OLD_COLORS = ['blue', 'green', 'red', 'orange', 'purple', 'brown'];   // v3 stored palette indexes
+// muted calendar palette, handed out in this order to calendars as they are added
+const PALETTE = [['butter', '버터'], ['sage', '세이지'], ['rose', '로즈'], ['mist', '미스트'], ['lavender', '라벤더'], ['clay', '클레이'], ['teal', '틸'], ['plum', '플럼'], ['slate', '슬레이트']];
+const LEGACY_COLOR = { yellow: 'butter', green: 'sage', red: 'rose', blue: 'mist', purple: 'lavender', orange: 'clay', brown: 'clay' };
 const LIFE_CAL = /^개인|home|personal/i;
 // Task and event categories are the calendars on the week grid. 'work'/'life' are stand-ins until a calendar
 // loads (and the values older entries carry); they resolve to the 직장 / 개인 calendars once those exist.
-const BUILTIN = { work: { name: '회사', color: 'blue', work: true }, life: { name: '개인', color: 'green', work: false } };
+const BUILTIN = { work: { name: '직장', color: 'sage', work: true }, life: { name: '개인', color: 'butter', work: false } };
 function categories() {
   const out = Object.entries(state.cals).map(([id, c]) => ({ id, name: c.name, color: c.color, work: !!c.work }));
   if (!out.some((c) => c.work)) out.push({ id: 'work', ...BUILTIN.work });
   if (!out.some((c) => LIFE_CAL.test(c.name))) out.push({ id: 'life', ...BUILTIN.life });
-  // 개인 first, then 직장, then other calendars (🐻❤️ …)
+  // 개인 first, then 직장, then the other calendars
   const rank = (c) => (LIFE_CAL.test(c.name) ? 0 : c.work ? 1 : 2);
   return out.sort((a, b) => rank(a) - rank(b));
 }
@@ -565,7 +560,6 @@ const SECTIONS = { s: ['i.', 'ten minutes'], m: ['ii.', 'about an hour'], l: ['i
 const SIZE_MARK = { s: '10′', m: '1h', l: '2h+' };
 const clock = (m) => `${Math.floor(m / 60)}:${pad(m % 60)}`;          // 9:30
 const span = (m) => { const h = Math.floor(m / 60), r = m % 60; return h ? `${h}h${r ? ` ${r}′` : ''}` : `${r}′`; };
-const EXCLUDED = /자동이체|입출금/;   // calendars that never belong in the planner
 const $ = (s) => document.querySelector(s);
 const uid = () => Math.random().toString(36).slice(2, 10);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -601,7 +595,7 @@ function normalize(x) {
   s.meta = s.meta && typeof s.meta === 'object' ? s.meta : {};
   s.routines = Array.isArray(s.routines) ? s.routines : [];
   s.rdone = s.rdone && typeof s.rdone === 'object' ? s.rdone : {};
-  for (const c of Object.values(s.cals)) if (!APPLE.some(([n]) => n === c.color)) c.color = 'blue';
+  for (const c of Object.values(s.cals)) if (!PALETTE.some(([n]) => n === c.color)) c.color = LEGACY_COLOR[c.color] || 'slate';
   return s;
 }
 const LS = 'braindump-weekly-app';
@@ -623,12 +617,9 @@ const snap = () => JSON.stringify(state);
 
 // ---------- calendar events (iCloud public calendar links, read through your relay) ----------
 // Each calendar keeps its own color. The last download stays on the device, so the grid still fills offline.
-function calColor(name, used) {
-  for (const [re, c] of MY_COLORS) if (re.test(name)) return c;
-  if (/직장|회사|업무|work/i.test(name)) return 'blue';
-  if (LIFE_CAL.test(name)) return 'green';
-  const rest = ['red', 'orange', 'purple', 'yellow', 'brown'];
-  return rest.find((c) => !used.includes(c)) || rest[used.length % rest.length];
+function calColor(used) {
+  const free = PALETTE.find(([c]) => !used.includes(c));
+  return free ? free[0] : PALETTE[used.length % PALETTE.length][0];
 }
 
 // --- .ics parsing ---
@@ -1264,7 +1255,7 @@ function renderDraft() {
   $('#st-cals').innerHTML = draft.map((c, i) => `<div class="st-row" data-i="${i}">
     <input class="st-name" id="st-name-${c.id}" value="${esc(c.name)}" aria-label="캘린더 이름" placeholder="이름">
     <input class="st-url" id="st-url-${c.id}" value="${esc(c.url)}" aria-label="공개 캘린더 링크" placeholder="webcal://p…-caldav.icloud.com/published/2/…" autocomplete="off" autocapitalize="off" spellcheck="false">
-    <select class="st-color" id="st-color-${c.id}" aria-label="색">${APPLE.map(([nm, ko]) => `<option value="${nm}"${(c.color || '') === nm ? ' selected' : ''}>${ko}</option>`).join('')}</select>
+    <select class="st-color" id="st-color-${c.id}" aria-label="색">${PALETTE.map(([nm, ko]) => `<option value="${nm}"${(c.color || '') === nm ? ' selected' : ''}>${ko}</option>`).join('')}</select>
     <label class="check"><input type="checkbox" class="st-work" id="st-work-${c.id}" ${c.work ? 'checked' : ''}> 근무</label>
     <label class="check"><input type="checkbox" class="st-hide" id="st-hide-${c.id}" ${c.hidden ? 'checked' : ''}> 숨기기</label>
     <button class="st-del link-btn" data-del="${i}">빼기</button></div>`).join('');
@@ -1277,7 +1268,7 @@ function readDraft() {
   });
 }
 $('#st-cals').addEventListener('click', (e) => { const i = e.target.closest('[data-del]')?.dataset.del; if (i != null) { readDraft(); draft.splice(+i, 1); renderDraft(); } });
-$('#st-add').onclick = () => { readDraft(); draft.push({ id: uid(), name: '', url: '', work: false, color: calColor('', draft.map((c) => c.color)) }); renderDraft(); };
+$('#st-add').onclick = () => { readDraft(); draft.push({ id: uid(), name: '', url: '', work: false, color: calColor(draft.map((c) => c.color)) }); renderDraft(); };
 $('#st-cancel').onclick = () => { $('#settings').hidden = true; };
 $('#settings').addEventListener('click', (e) => { if (e.target.id === 'settings') $('#settings').hidden = true; });
 $('#st-save').onclick = () => {
@@ -1298,7 +1289,7 @@ $('#st-save').onclick = () => {
   for (const c of rows) {
     const prev = state.cals[c.id];
     const used = Object.values(state.cals).map((x) => x.color);
-    state.cals[c.id] = { name: c.name, url: c.url, work: c.work, hidden: c.hidden, color: c.color || prev?.color || calColor(c.name, used) };
+    state.cals[c.id] = { name: c.name, url: c.url, work: c.work, hidden: c.hidden, color: c.color || prev?.color || calColor(used) };
     if (prev && prev.url !== c.url) delete state.feeds[c.id];
   }
   expandCache.clear();

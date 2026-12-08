@@ -6,7 +6,7 @@
 // Settings (Worker → Settings):
 //   Variables and Secrets
 //     TOKEN         secret — any password; type the same one into the app's 캘린더 설정
-//     ALLOW_ORIGIN  text   — https://swimmingchoi.github.io  (the address the app is served from)
+//     ALLOW_ORIGIN  text   — origin the app is served from, e.g. https://<you>.github.io
 //   Bindings
 //     PLANNER       KV namespace — where the synced planner is stored
 
