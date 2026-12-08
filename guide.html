@@ -177,7 +177,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   <div class="callout">
     <p><b>왜 서버가 필요해요?</b> 브라우저는 캘린더 파일을 직접 받지 못해요. 그래서 <b>나만 쓰는 작은 중계 서버</b>(Cloudflare Worker)를 하나 만들어 대신 받아 오게 해요.</p>
     <div class="flow" aria-hidden="true"><span class="box">내 캘린더</span><span class="arr">→</span><span class="box me">내 중계 서버</span><span class="arr">→</span><span class="box">브레인덤프</span></div>
-    <p>서버는 꼭 <b>각자</b> 만들어요. 다른 사람 서버를 같이 쓰면 할 일이 섞여요.</p>
+    <p>한 기기에서만 써도 캘린더를 보려면 이 서버가 있어야 해요. 캘린더가 필요 없으면 만들지 않아도 돼요. 서버는 꼭 <b>각자</b> 만들어요.</p>
   </div>
 
   <h3>A. 캘린더 링크 복사하기</h3>
@@ -333,7 +333,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   </div>
 
   <h3>D. 여러 기기에서 쓰고 싶다면 (선택)</h3>
-  <p class="sub" style="margin-bottom:0">한 기기에서만 쓴다면 건너뛰어도 돼요.</p>
+  <p class="sub" style="margin-bottom:0">위에서 만든 서버를 그대로 써요. 새로 만들 건 없어요. 한 기기에서만 쓴다면 건너뛰어요.</p>
   <div class="step">
     <div class="txt"><span class="n">1</span><div><p>다른 기기(예: 아이패드)에서 앱을 열고 settings에 <b>중계 서버 주소</b>와 <b>비밀번호</b>만 넣고 저장해요.</p><p class="note">캘린더 링크를 다시 넣을 필요 없어요. 할 일, 루틴, 직접 넣은 일정, 캘린더 링크와 색이 같은 서버를 통해 자동으로 맞춰져요.</p></div></div>
     <div class="flow" aria-hidden="true" style="margin-left:40px"><span class="box">아이폰</span><span class="arr">⇄</span><span class="box me">내 중계 서버</span><span class="arr">⇄</span><span class="box">아이패드</span></div>
