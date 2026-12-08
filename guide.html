@@ -134,8 +134,8 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
 <p class="lead">할 일 정리, 직접 넣는 일정, 루틴은 <b>설정 없이 바로</b> 쓸 수 있어요. 아래는 필요할 때만 하면 돼요.</p>
 <ul class="toc">
   <li><a href="#home"><b>홈 화면에 추가</b><span>앱처럼 열기 · 1분</span></a></li>
-  <li><a href="#calendar"><b>캘린더 연결</b><span>아이폰 · Google · Outlook 일정 불러오기 · 15분</span></a></li>
-  <li><a href="#notes"><b>꼭 알아 둘 것</b><span>비밀번호, 백업</span></a></li>
+  <li><a href="#calendar"><b>캘린더 연결</b><span>아이폰 · Google · Outlook 일정 보기 · 2분</span></a></li>
+  <li><a href="#devices"><b>여러 기기에서 쓰기</b><span>선택 · 고급 · 15분</span></a></li>
 </ul>
 
 <!-- ============ 1. home screen ============ -->
@@ -172,13 +172,7 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
 <!-- ============ 2. calendar + sync ============ -->
 <section id="calendar">
   <h2><span class="no">ii.</span>캘린더 연결</h2>
-  <p class="sub">처음 한 번만 해요. 무료이고, 카드 등록도 필요 없어요. 연결하면 캘린더에서 일정을 바꿔도 앱에 알아서 반영돼요.</p>
-
-  <div class="callout">
-    <p><b>왜 서버가 필요해요?</b> 브라우저는 캘린더 파일을 직접 받지 못해요. 그래서 <b>나만 쓰는 작은 중계 서버</b>(Cloudflare Worker)를 하나 만들어 대신 받아 오게 해요.</p>
-    <div class="flow" aria-hidden="true"><span class="box">내 캘린더</span><span class="arr">→</span><span class="box me">내 중계 서버</span><span class="arr">→</span><span class="box">브레인덤프</span></div>
-    <p>한 기기에서만 써도 캘린더를 보려면 이 서버가 있어야 해요. 캘린더가 필요 없으면 만들지 않아도 돼요. 서버는 꼭 <b>각자</b> 만들어요.</p>
-  </div>
+  <p class="sub">링크를 복사해서 붙여 넣으면 끝이에요. 가입할 것도, 만들 것도 없어요. 캘린더에서 일정을 바꾸면 앱에도 알아서 반영돼요.</p>
 
   <h3>A. 캘린더 링크 복사하기</h3>
   <p class="sub" style="margin-bottom:10px">가져올 캘린더마다 반복해요. <code>.ics</code> 링크를 주는 캘린더면 무엇이든 돼요.</p>
@@ -262,9 +256,36 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   </div>
   <p class="callout" style="margin-top:8px">이 링크는 주소를 아는 사람이면 누구나 일정을 볼 수 있어요. 다른 곳에 올리지 마세요. 필요 없어지면 공유를 끄거나(아이폰 · Outlook) 비공개 주소를 재설정(Google)하면 예전 링크가 막혀요.</p>
 
-  <h3>B. 내 중계 서버 만들기</h3>
-  <p class="sub">GitHub와 Cloudflare 계정이 필요해요(둘 다 무료). 휴대폰 브라우저로도 할 수 있어요.</p>
+  <h3>B. 앱에 붙여 넣기</h3>
+  <div class="step">
+    <div class="txt"><span class="n">1</span><div><p>앱 오른쪽 위 <b>settings</b>를 눌러요.</p>
+      <ul class="plain note">
+        <li>캘린더마다 <b>이름</b>과 A에서 복사한 <b>링크</b>를 넣어요. 더 있으면 <b>캘린더 추가</b>.</li>
+        <li>회사 캘린더는 <b>근무</b>에 체크해요. 자동 배치 때 근무 시간에 넣어 줘요.</li>
+        <li><b>저장하고 동기화</b>를 누르면 일정이 주간 캘린더에 나타나요.</li>
+      </ul>
+      <p class="note">캘린더 색은 추가한 순서대로 자동으로 정해져요. 색 동그라미를 누르면 바꿀 수 있어요.</p></div></div>
+    <img class="shot" src="docs/guide-settings.png" alt="앱의 캘린더 설정 화면 예시: 캘린더 이름과 링크, 색, 근무 체크" loading="lazy">
+  </div>
+  <div class="step">
+    <div class="txt"><span class="n">2</span><div><p>일정은 앱을 열 때, 다시 온라인이 될 때, 그리고 15분마다 새로 받아요.</p><p class="note">앱에서 캘린더 일정을 고치지는 않아요. 캘린더 앱에서 바꾸면 여기에 반영돼요.</p></div></div>
+  </div>
+  <div class="callout">
+    <p><b>어떻게 받아 와요?</b> 브라우저는 캘린더 파일을 직접 받지 못해서, 만든 사람이 운영하는 <b>공용 중계 서버</b>가 대신 받아 전달해요. 링크와 일정은 거쳐 가기만 하고 어디에도 저장되지 않아요.</p>
+    <div class="flow" aria-hidden="true"><span class="box">내 캘린더</span><span class="arr">→</span><span class="box">공용 중계 서버</span><span class="arr">→</span><span class="box me">브레인덤프</span></div>
+  </div>
+</section>
 
+<!-- ============ 3. devices (advanced) ============ -->
+<section id="devices">
+  <h2><span class="no">iii.</span>여러 기기에서 쓰기 <span class="sub" style="font-size:14px;margin:0">선택 · 고급</span></h2>
+  <p class="sub">아이폰과 아이패드처럼 여러 기기에서 할 일을 맞추고 싶을 때만 해요. 한 기기만 쓴다면 건너뛰어요.</p>
+  <div class="callout">
+    <p>할 일을 기기끼리 맞추려면 어딘가에 저장해야 해요. 다른 사람 데이터를 맡아 두지 않도록, <b>나만 쓰는 서버</b>(Cloudflare Worker, 무료)를 직접 만들어요. GitHub와 Cloudflare 계정이 필요하고 15분쯤 걸려요.</p>
+    <div class="flow" aria-hidden="true"><span class="box">아이폰</span><span class="arr">⇄</span><span class="box me">내 서버</span><span class="arr">⇄</span><span class="box">아이패드</span></div>
+  </div>
+
+  <h3>A. 내 서버 만들기</h3>
   <div class="step">
     <div class="txt"><span class="n">1</span><div><p><a href="https://github.com/SwimmingChoi/braindump-weekly" target="_blank" rel="noopener">이 프로젝트의 GitHub 페이지</a>에서 <b>Fork</b> → <b>Create fork</b>를 눌러 내 계정으로 복사해요.</p><p class="note">서버 코드를 내 계정에서 가져가 배포하기 위해서예요. 고칠 건 없어요.</p></div></div>
     <div class="mock" aria-hidden="true">
@@ -314,40 +335,34 @@ footer { margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line);
   </div>
   <p class="callout">이 사이트(swimmingchoi.github.io)에서 앱을 쓴다면 더 고칠 건 없어요. Fork한 저장소에서 GitHub Pages를 켜서 내 주소로 쓴다면, <code>worker/wrangler.jsonc</code>의 <code>ALLOW_ORIGIN</code>을 <code>https://내아이디.github.io</code>로 바꿔요.</p>
 
-  <h3>C. 앱에 넣기</h3>
+  <h3>B. 기기마다 넣기</h3>
   <div class="step">
-    <div class="txt"><span class="n">1</span><div><p>앱 오른쪽 위 <b>settings</b>를 눌러요.</p>
-      <ul class="plain note">
-        <li>캘린더마다 <b>이름</b>과 A에서 복사한 <b>링크</b>를 넣어요. 더 있으면 <b>캘린더 추가</b>.</li>
-        <li>회사 캘린더는 <b>근무</b>에 체크해요. 자동 배치 때 근무 시간에 넣어 줘요.</li>
-        <li>아래에 <b>중계 서버 주소</b>와 <b>비밀번호</b>를 넣고 <b>저장하고 동기화</b>.</li>
-      </ul>
-      <p class="note">캘린더 색은 추가한 순서대로 자동으로 정해져요. 색 동그라미를 누르면 바꿀 수 있어요.</p></div></div>
-    <img class="shot" src="docs/guide-settings.png" alt="앱의 캘린더 설정 화면 예시: 캘린더 이름과 링크, 근무 체크, 중계 서버 주소와 비밀번호" loading="lazy">
+    <div class="txt"><span class="n">1</span><div><p>각 기기에서 settings → <b>여러 기기 동기화</b>를 펼치고 <b>중계 서버 주소</b>와 <b>비밀번호</b>를 넣고 저장해요.</p><p class="note">두 번째 기기부터는 캘린더 링크를 다시 넣을 필요 없어요. 할 일, 루틴, 일정, 캘린더 링크와 색이 자동으로 따라와요. 내 서버를 넣으면 캘린더도 공용 서버 대신 내 서버로 받아요.</p></div></div>
+    <div class="mock" aria-hidden="true">
+      <div class="group">
+        <div class="row hl"><b>▾ 여러 기기 동기화</b><span class="dim">고급</span></div>
+        <div class="field"><small>중계 서버 주소</small><span>https://braindump-cal.내이름.workers.dev</span></div>
+        <div class="field"><small>중계 서버 비밀번호</small><span>••••••••••</span></div>
+      </div>
+    </div>
   </div>
   <div class="step">
-    <div class="txt"><span class="n">2</span><div><p>오른쪽 위에 <b>synced 시:분</b>이 보이면 연결된 거예요.</p><p class="note">일정은 앱을 열 때, 다시 온라인이 될 때, 그리고 15분마다 새로 받아요. 캘린더에서 바꾼 내용은 그때 반영돼요. 앱에서 캘린더 일정을 고치지는 않아요.</p></div></div>
+    <div class="txt"><span class="n">2</span><div><p>오른쪽 위에 <b>synced 시:분</b>이 보이면 연결된 거예요.</p></div></div>
     <div class="mock" aria-hidden="true">
       <div class="group"><div class="row"><span style="font-family:var(--font-display);font-size:18px">braindump</span><span class="hl dim" style="color:var(--ink);padding:2px 6px">synced 9:41</span></div></div>
     </div>
   </div>
-
-  <h3>D. 여러 기기에서 쓰고 싶다면 (선택)</h3>
-  <p class="sub" style="margin-bottom:0">위에서 만든 서버를 그대로 써요. 새로 만들 건 없어요. 한 기기에서만 쓴다면 건너뛰어요.</p>
-  <div class="step">
-    <div class="txt"><span class="n">1</span><div><p>다른 기기(예: 아이패드)에서 앱을 열고 settings에 <b>중계 서버 주소</b>와 <b>비밀번호</b>만 넣고 저장해요.</p><p class="note">캘린더 링크를 다시 넣을 필요 없어요. 할 일, 루틴, 직접 넣은 일정, 캘린더 링크와 색이 같은 서버를 통해 자동으로 맞춰져요.</p></div></div>
-    <div class="flow" aria-hidden="true" style="margin-left:40px"><span class="box">아이폰</span><span class="arr">⇄</span><span class="box me">내 중계 서버</span><span class="arr">⇄</span><span class="box">아이패드</span></div>
-  </div>
 </section>
 
-<!-- ============ 3. notes ============ -->
+<!-- ============ 4. notes ============ -->
 <section id="notes">
-  <h2><span class="no">iii.</span>꼭 알아 둘 것</h2>
+  <h2><span class="no">iv.</span>꼭 알아 둘 것</h2>
   <ul class="plain">
-    <li><b>비밀번호(TOKEN)는 나만 알아야 해요.</b> 알려 주면 그 사람이 내 할 일을 볼 수 있어요.</li>
-    <li>할 일과 링크는 <b>내 기기와 내 중계 서버에만</b> 저장돼요. 만든 사람에게도 전송되지 않아요.</li>
-    <li>캘린더 연결을 안 한다면 settings의 <b>백업 내보내기</b>로 가끔 백업해 두세요. 브라우저가 저장 공간을 지울 수도 있어요. 연결했다면 할 일도 내 서버에 같이 보관돼요.</li>
-    <li>무료 한도 안에서 쓰도록 만들어져 있어요. 한도를 넘어도 요금은 나가지 않고 그날만 동기화가 멈춰요.</li>
+    <li>할 일은 <b>내 기기에만</b> 저장돼요. 여러 기기 동기화를 켰다면 <b>내 서버</b>에도 저장돼요. 만든 사람에게는 전송되지 않아요.</li>
+    <li>캘린더 링크는 아는 사람이면 일정을 볼 수 있어요. 다른 곳에 올리지 마세요.</li>
+    <li>내 서버 비밀번호(TOKEN)는 나만 알아야 해요. 알려 주면 그 사람이 내 할 일을 볼 수 있어요.</li>
+    <li>동기화를 안 쓴다면 settings의 <b>백업 내보내기</b>로 가끔 백업해 두세요. 브라우저가 저장 공간을 지울 수도 있어요.</li>
+    <li>공용 중계 서버는 무료 한도 안에서 운영돼요. 사용자가 몰리는 날엔 캘린더를 잠시 못 받을 수 있어요.</li>
   </ul>
 </section>
 

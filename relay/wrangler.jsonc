@@ -1,0 +1,13 @@
+// Public calendar relay (no storage, no password). Deploy it from this folder
+// (Worker → Settings → Build, root directory: /relay), ideally in a separate Cloudflare account
+// so its free-plan quota is not shared with your own sync Worker.
+{
+  "name": "braindump-relay",
+  "main": "worker.js",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "keep_vars": true,
+  "vars": {
+    "ALLOW_ORIGIN": "https://swimmingchoi.github.io"
+  }
+}
