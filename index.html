@@ -376,6 +376,9 @@ body.is-dragging { user-select: none; cursor: grabbing; }
 .check { display: flex; align-items: center; gap: 7px; font-size: 13px; }
 .check input { accent-color: var(--ink); }
 .welcome-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.guide-link { align-self: flex-start; display: inline-flex; align-items: center; border: 1px solid var(--ink); border-radius: 4px; padding: 7px 14px; font-size: 13.5px; color: var(--ink); text-decoration: none; }
+.guide-link:hover { background: var(--ink); color: var(--bg); }
+.st-adv .guide-link { margin-bottom: 10px; }
 .dialog .err { color: var(--danger); font-size: 12.5px; margin: 0; }
 .dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .dialog-actions button, .btn, .primary, .outline-btn, .text-btn, .more-acts button { white-space: nowrap; }
@@ -494,7 +497,8 @@ body:has(.overlay:not([hidden])) { overflow: hidden; }
 <div id="settings" class="overlay" hidden>
   <div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="st-heading">
     <h3 id="st-heading">캘린더 연결</h3>
-    <p class="hint">.ics 링크를 붙여 넣어요. 아이폰은 캘린더 ⓘ → <b>공개 캘린더</b> 링크, Google은 캘린더 설정의 <b>iCal 형식의 비공개 주소</b>, Outlook은 <b>캘린더 게시</b>의 ICS 링크예요. 링크는 공용 중계 서버를 거쳐 받아 오고, 어디에도 저장되지 않아요. <a href="guide.html">설정 안내</a></p>
+    <p class="hint">.ics 링크를 붙여 넣어요. 아이폰은 캘린더 ⓘ → <b>공개 캘린더</b> 링크, Google은 캘린더 설정의 <b>iCal 형식의 비공개 주소</b>, Outlook은 <b>캘린더 게시</b>의 ICS 링크예요. 링크는 공용 중계 서버를 거쳐 받아 오고, 어디에도 저장되지 않아요.</p>
+    <a class="guide-link" href="guide.html">설정 안내 보기 →</a>
     <div id="st-cals" class="st-cals"></div>
     <div><button class="btn" id="st-add">캘린더 추가</button></div>
     <div class="st-section">
@@ -507,7 +511,8 @@ body:has(.overlay:not([hidden])) { overflow: hidden; }
     </div>
     <details class="st-adv st-section" id="st-adv">
       <summary>여러 기기 동기화 <span class="hint">· 고급</span></summary>
-      <p class="hint">내 중계 서버를 만들어 주소와 비밀번호를 넣으면 같은 설정을 한 기기끼리 할 일과 캘린더가 자동으로 맞춰져요. 한 기기만 쓴다면 비워 두세요. <a href="guide.html#devices">만드는 법</a></p>
+      <p class="hint">내 중계 서버를 만들어 주소와 비밀번호를 넣으면 같은 설정을 한 기기끼리 할 일과 캘린더가 자동으로 맞춰져요. 한 기기만 쓴다면 비워 두세요. </p>
+      <a class="guide-link" href="guide.html#devices">내 서버 만드는 법 →</a>
     <div class="row2">
       <label class="field">중계 서버 주소<input id="st-relay" placeholder="https://braindump-cal.○○.workers.dev" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
       <label class="field">중계 서버 비밀번호<input id="st-token" type="password" autocomplete="off"></label>
@@ -518,7 +523,7 @@ body:has(.overlay:not([hidden])) { overflow: hidden; }
       <label class="btn file-btn">백업 불러오기<input type="file" id="st-import" accept="application/json,.json"></label></div>
     <p class="err" id="st-err" hidden></p>
     <div class="dialog-actions">
-      <span class="hint">버전 2026-12-08 · 공용 중계</span>
+      <span class="hint">버전 2026-12-08 · 캘린더 정리</span>
       <button class="ghost-btn" id="st-cancel" style="margin-left:auto">닫기</button>
       <button class="primary" id="st-save">저장하고 동기화</button>
     </div>
@@ -538,7 +543,8 @@ body:has(.overlay:not([hidden])) { overflow: hidden; }
       <li>걸리는 시간별로 나눠요. 10분 · 1시간 · 그 이상</li>
       <li>주간 캘린더의 빈 시간에 끌어다 놓거나 자동으로 채워요.</li>
     </ol>
-    <p class="hint">가입 없이 바로 쓸 수 있고, 할 일은 이 기기에만 저장돼요. 아이폰 · Google · Outlook 캘린더는 settings에 링크만 넣으면 함께 보여요. <a href="guide.html">설정 안내</a></p>
+    <p class="hint">가입 없이 바로 쓸 수 있고, 할 일은 이 기기에만 저장돼요. 아이폰 · Google · Outlook 캘린더는 settings에 링크만 넣으면 함께 보여요.</p>
+    <a class="guide-link" href="guide.html">설정 안내 보기 →</a>
     <div class="dialog-actions"><button class="ghost-btn" id="welcome-cal">캘린더 연결</button><button class="primary" id="welcome-go" style="margin-left:auto">시작하기</button></div>
   </div>
 </div>
@@ -563,8 +569,8 @@ const LIFE_CAL = /^개인|home|personal/i;
 const BUILTIN = { work: { name: '직장', color: 'sage', work: true }, life: { name: '개인', color: 'butter', work: false } };
 function categories() {
   const out = Object.entries(state.cals).map(([id, c]) => ({ id, name: c.name, color: c.color, work: !!c.work }));
-  if (!out.some((c) => c.work)) out.push({ id: 'work', ...BUILTIN.work });
-  if (!out.some((c) => LIFE_CAL.test(c.name))) out.push({ id: 'life', ...BUILTIN.life });
+  // no calendars yet: offer the two stand-ins; once calendars exist, only they are offered
+  if (!out.length) out.push({ id: 'life', ...BUILTIN.life }, { id: 'work', ...BUILTIN.work });
   // 개인 first, then 직장, then the other calendars
   const rank = (c) => (LIFE_CAL.test(c.name) ? 0 : c.work ? 1 : 2);
   return out.sort((a, b) => rank(a) - rank(b));
