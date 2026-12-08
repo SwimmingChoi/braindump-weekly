@@ -483,8 +483,8 @@ body:has(.overlay:not([hidden])) { overflow: hidden; }
 </div>
 <div id="settings" class="overlay" hidden>
   <div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="st-heading">
-    <h3 id="st-heading">Apple 캘린더 연결</h3>
-    <p class="hint">아이폰 <b>캘린더</b> 앱 → 아래 <b>캘린더</b> → 캘린더 옆 ⓘ → <b>공개 캘린더</b> 켜기 → <b>링크 공유…</b>로 복사한 주소를 붙여 넣어요. 인터넷이 될 때만 동기화되고, 오프라인에서는 마지막으로 받은 일정을 보여 줘요. <a href="https://github.com/SwimmingChoi/braindump-weekly#readme" target="_blank" rel="noopener">설정 안내</a></p>
+    <h3 id="st-heading">캘린더 연결</h3>
+    <p class="hint">.ics 링크를 붙여 넣어요. 아이폰은 캘린더 ⓘ → <b>공개 캘린더</b> 링크, Google은 캘린더 설정의 <b>iCal 형식의 비공개 주소</b>, Outlook은 <b>캘린더 게시</b>의 ICS 링크예요. 인터넷이 될 때만 동기화되고, 오프라인에서는 마지막으로 받은 일정을 보여 줘요. <a href="https://github.com/SwimmingChoi/braindump-weekly#readme" target="_blank" rel="noopener">설정 안내</a></p>
     <div id="st-cals" class="st-cals"></div>
     <div><button class="btn" id="st-add">캘린더 추가</button></div>
     <div class="st-section">
@@ -504,7 +504,7 @@ body:has(.overlay:not([hidden])) { overflow: hidden; }
       <label class="btn file-btn">백업 불러오기<input type="file" id="st-import" accept="application/json,.json"></label></div>
     <p class="err" id="st-err" hidden></p>
     <div class="dialog-actions">
-      <span class="hint">버전 2026-12-08 · 첫 안내</span>
+      <span class="hint">버전 2026-12-08 · 다른 캘린더</span>
       <button class="ghost-btn" id="st-cancel" style="margin-left:auto">닫기</button>
       <button class="primary" id="st-save">저장하고 동기화</button>
     </div>
@@ -524,7 +524,7 @@ body:has(.overlay:not([hidden])) { overflow: hidden; }
       <li>걸리는 시간별로 나눠요. 10분 · 1시간 · 그 이상</li>
       <li>주간 캘린더의 빈 시간에 끌어다 놓거나 자동으로 채워요.</li>
     </ol>
-    <p class="hint">가입 없이 바로 쓸 수 있고, 할 일은 이 기기에만 저장돼요. Apple 캘린더 연결과 기기 간 동기화는 각자 만든 무료 Cloudflare Worker가 있어야 해요. <a href="https://github.com/SwimmingChoi/braindump-weekly#readme" target="_blank" rel="noopener">설정 안내</a></p>
+    <p class="hint">가입 없이 바로 쓸 수 있고, 할 일은 이 기기에만 저장돼요. 캘린더 연결과 기기 간 동기화는 각자 만든 무료 Cloudflare Worker가 있어야 해요. <a href="https://github.com/SwimmingChoi/braindump-weekly#readme" target="_blank" rel="noopener">설정 안내</a></p>
     <div class="dialog-actions"><button class="ghost-btn" id="welcome-cal">캘린더 연결</button><button class="primary" id="welcome-go" style="margin-left:auto">시작하기</button></div>
   </div>
 </div>
@@ -628,7 +628,7 @@ let undoSnap = null;
 function commit(snapshotBefore) { if (snapshotBefore) undoSnap = snapshotBefore; save(); render(); }
 const snap = () => JSON.stringify(state);
 
-// ---------- calendar events (iCloud public calendar links, read through your relay) ----------
+// ---------- calendar events (.ics calendar links, read through your relay) ----------
 // Each calendar keeps its own color. The last download stays on the device, so the grid still fills offline.
 function calColor(used) {
   const free = PALETTE.find(([c]) => !used.includes(c));
@@ -642,7 +642,14 @@ function tzOffset(t, tz) {
   const p = Object.fromEntries(f.formatToParts(new Date(t)).map((x) => [x.type, x.value]));
   return Date.UTC(+p.year, p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second) - t;
 }
+// Outlook writes Windows zone names; map the common ones to IANA names
+const WIN_TZ = { 'Korea Standard Time': 'Asia/Seoul', 'Tokyo Standard Time': 'Asia/Tokyo', 'China Standard Time': 'Asia/Shanghai',
+  'Singapore Standard Time': 'Asia/Singapore', 'Taipei Standard Time': 'Asia/Taipei', 'India Standard Time': 'Asia/Kolkata',
+  'UTC': 'UTC', 'GMT Standard Time': 'Europe/London', 'W. Europe Standard Time': 'Europe/Berlin', 'Romance Standard Time': 'Europe/Paris',
+  'Central Europe Standard Time': 'Europe/Budapest', 'AUS Eastern Standard Time': 'Australia/Sydney',
+  'Pacific Standard Time': 'America/Los_Angeles', 'Mountain Standard Time': 'America/Denver', 'Central Standard Time': 'America/Chicago', 'Eastern Standard Time': 'America/New_York' };
 function zonedToUtc(y, mo, d, h, mi, s, tz) {
+  tz = WIN_TZ[tz.replace(/^"|"$/g, '')] || tz.replace(/^"|"$/g, '');
   const guess = Date.UTC(y, mo - 1, d, h, mi, s);
   try { const t = guess - tzOffset(guess, tz); return guess - tzOffset(t, tz); }
   catch { return new Date(y, mo - 1, d, h, mi, s).getTime(); }   // unknown zone name: read as device time
@@ -1215,9 +1222,9 @@ const isOnline = () => navigator.onLine !== false;
 const linkedCals = () => Object.entries(state.cals).filter(([, c]) => c.url);
 const whenText = (t) => new Date(t).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 function idleSync() {
-  if (!linkedCals().length) return { state: 'idle', msg: 'Apple 캘린더가 아직 연결되지 않았어요.', action: '캘린더 연결' };
+  if (!linkedCals().length) return { state: 'idle', msg: '캘린더가 아직 연결되지 않았어요.', action: '캘린더 연결' };
   if (!isOnline()) return { state: 'off', msg: state.lastSync ? `오프라인 · ${whenText(state.lastSync)}에 받은 일정을 보여 드려요` : '오프라인 · 아직 받은 일정이 없어요', action: null };
-  return { state: 'ok', msg: state.lastSync ? `Apple 캘린더 ${linkedCals().length}개 · ${whenText(state.lastSync)} 동기화` : '', action: '새로고침' };
+  return { state: 'ok', msg: state.lastSync ? `캘린더 ${linkedCals().length}개 · ${whenText(state.lastSync)} 동기화` : '', action: '새로고침' };
 }
 async function syncCalendars() {
   const cals = linkedCals();
@@ -1225,14 +1232,14 @@ async function syncCalendars() {
   if (!state.relay.url) { sync = { state: 'error', msg: '중계 서버 주소가 비어 있어요. 캘린더 설정에서 넣어 주세요.', action: '캘린더 설정' }; renderPlanner(); return; }
   if (syncing) return;
   syncing = true;
-  sync = { state: 'loading', msg: 'Apple 캘린더 동기화 중…', action: null }; renderPlanner();
+  sync = { state: 'loading', msg: '캘린더 동기화 중…', action: null }; renderPlanner();
   const fails = [];
   await Promise.all(cals.map(async ([id, c]) => {
     try {
       const target = c.url.trim().replace(/^webcal:/i, 'https:');
       const r = await fetch(state.relay.url.trim().replace(/\/+$/, '') + '/?url=' + encodeURIComponent(target),
         { headers: state.relay.token ? { 'x-token': state.relay.token } : {}, cache: 'no-store' });
-      if (!r.ok) throw new Error({ 401: '중계 서버 비밀번호가 맞지 않아요', 403: 'iCloud 공개 캘린더 주소가 아니에요', 404: '공개 링크를 찾을 수 없어요. 공개 캘린더가 꺼졌는지 확인해 주세요' }[r.status] || `중계 서버 오류 ${r.status}`);
+      if (!r.ok) throw new Error({ 401: '중계 서버 비밀번호가 맞지 않아요', 403: '이 링크는 받을 수 없어요. 중계 서버가 최신인지 확인해 주세요', 404: '링크를 찾을 수 없어요. 공유가 꺼졌는지 확인해 주세요', 422: '캘린더(.ics) 링크가 아니에요' }[r.status] || `중계 서버 오류 ${r.status}`);
       const text = await r.text();
       if (!/BEGIN:VCALENDAR/.test(text)) throw new Error('캘린더 파일이 아니에요');
       state.feeds[id] = { at: Date.now(), events: parseICS(text) };
@@ -1267,7 +1274,7 @@ function openSettings() {
 function renderDraft() {
   $('#st-cals').innerHTML = draft.map((c, i) => `<div class="st-row" data-i="${i}">
     <input class="st-name" id="st-name-${c.id}" value="${esc(c.name)}" aria-label="캘린더 이름" placeholder="이름">
-    <input class="st-url" id="st-url-${c.id}" value="${esc(c.url)}" aria-label="공개 캘린더 링크" placeholder="webcal://p…-caldav.icloud.com/published/2/…" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <input class="st-url" id="st-url-${c.id}" value="${esc(c.url)}" aria-label="공개 캘린더 링크" placeholder="webcal://… 또는 https://….ics" autocomplete="off" autocapitalize="off" spellcheck="false">
     <select class="st-color" id="st-color-${c.id}" aria-label="색">${PALETTE.map(([nm, ko]) => `<option value="${nm}"${(c.color || '') === nm ? ' selected' : ''}>${ko}</option>`).join('')}</select>
     <label class="check"><input type="checkbox" class="st-work" id="st-work-${c.id}" ${c.work ? 'checked' : ''}> 근무</label>
     <label class="check"><input type="checkbox" class="st-hide" id="st-hide-${c.id}" ${c.hidden ? 'checked' : ''}> 숨기기</label>
@@ -1287,8 +1294,8 @@ $('#settings').addEventListener('click', (e) => { if (e.target.id === 'settings'
 $('#st-save').onclick = () => {
   readDraft();
   const rows = draft.filter((c) => c.name || c.url);
-  const bad = rows.find((c) => !c.name || !/^(webcal|https):\/\/[^/]*icloud\.com\//i.test(c.url));
-  if (bad) { $('#st-err').textContent = bad.name ? `‘${bad.name}’ 링크가 iCloud 공개 캘린더 주소가 아니에요. webcal:// 로 시작하는 주소를 붙여 넣어 주세요.` : '이름이 빈 캘린더가 있어요.'; $('#st-err').hidden = false; return; }
+  const bad = rows.find((c) => !c.name || !/^(webcal|https):\/\/[^/\s]+\.[^/\s]+\//i.test(c.url.trim()));
+  if (bad) { $('#st-err').textContent = bad.name ? `‘${bad.name}’ 링크를 확인해 주세요. webcal:// 또는 https:// 로 시작하는 캘린더 주소여야 해요.` : '이름이 빈 캘린더가 있어요.'; $('#st-err').hidden = false; return; }
   const relay = $('#st-relay').value.trim();
   if (rows.length && !/^https:\/\//.test(relay)) { $('#st-err').textContent = '중계 서버 주소는 https:// 로 시작해야 해요.'; $('#st-err').hidden = false; return; }
   state.relay = { url: relay, token: $('#st-token').value };

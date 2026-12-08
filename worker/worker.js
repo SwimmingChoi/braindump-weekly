@@ -1,7 +1,8 @@
 // Cloudflare Worker for 브레인덤프 위클리. Two jobs:
-//   GET /?url=<iCloud public calendar link>  — relays the .ics file (browsers can't download iCloud calendars directly)
+//   GET /?url=<calendar .ics link>           — relays the .ics file (browsers can't download most calendar links directly)
 //   GET|PUT /data                            — keeps the planner in sync between your devices (needs a KV binding)
-// Every request must carry the TOKEN password. Only https://*.icloud.com addresses are relayed.
+// Every request must carry the TOKEN password. Only https links that return an iCalendar file are relayed
+// (iCloud public calendars, Google Calendar's secret iCal address, Outlook published calendars, …).
 //
 // Settings (Worker → Settings):
 //   Variables and Secrets
@@ -59,10 +60,13 @@ export default {
     let target;
     try { target = new URL(url.searchParams.get('url').replace(/^webcal:/i, 'https:')); }
     catch { return reply('missing or invalid ?url=', 400); }
-    if (target.protocol !== 'https:' || !/(^|\.)icloud\.com$/i.test(target.hostname)) {
-      return reply('only iCloud calendar links are relayed', 403);
+    if (target.protocol !== 'https:' || !target.hostname.includes('.') || /^[\d.]+$|^\[/.test(target.hostname)) {
+      return reply('only https calendar links are relayed', 403);
     }
     const upstream = await fetch(target.toString(), { headers: { 'User-Agent': 'braindump-weekly-relay' }, redirect: 'follow' });
-    return reply(await upstream.text(), upstream.status, 'text/calendar; charset=utf-8');
+    const text = await upstream.text();
+    if (!upstream.ok) return reply(text.slice(0, 200), upstream.status);
+    if (!/^\s*BEGIN:VCALENDAR/.test(text.slice(0, 1000))) return reply('not a calendar file', 422);   // relay calendars only, not arbitrary pages
+    return reply(text, 200, 'text/calendar; charset=utf-8');
   },
 };
