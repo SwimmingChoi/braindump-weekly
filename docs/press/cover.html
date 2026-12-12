@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>cover</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { width: var(--w); height: var(--h); background: #f6f4ef; color: #222; font-family: "Gowun Batang", serif; overflow: hidden; position: relative; }
+.wrap { position: absolute; inset: 0; display: grid; }
+.brand { font-family: "EB Garamond", serif; font-weight: 400; line-height: .9; letter-spacing: -.01em; margin: 0; }
+.eyebrow { font-family: "EB Garamond", serif; letter-spacing: .32em; text-transform: uppercase; color: #6a6a6a; }
+.tag { color: #444; line-height: 1.55; margin: 0; }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; }
+.chips span { border: 1px solid #222; border-radius: 999px; padding: 6px 16px; font-size: 17px; background: #fff; }
+.rule { height: 1px; background: #222; }
+.desk { position: absolute; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.16); border: 1px solid #ddd; background: #fff; }
+.desk img, .phone img { display: block; width: 100%; }
+.phone { position: absolute; border-radius: 34px; overflow: hidden; border: 8px solid #222; box-shadow: 0 24px 60px rgba(0,0,0,.25); background: #fff; }
+.dots { display: flex; gap: 8px; }
+.dots i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+
+/* 1200 x 630 */
+.wide { --w: 1200px; --h: 630px; }
+.wide .text { position: absolute; left: 64px; top: 70px; width: 440px; display: flex; flex-direction: column; gap: 22px; }
+.wide .brand { font-size: 96px; }
+.wide .eyebrow { font-size: 16px; }
+.wide .tag { font-size: 23px; }
+.wide .desk { left: 560px; top: 70px; width: 720px; }
+.wide .phone { left: 500px; top: 230px; width: 220px; }
+
+/* 1080 x 1080 */
+.square { --w: 1080px; --h: 1080px; }
+.square .text { position: absolute; left: 80px; top: 80px; right: 80px; display: flex; flex-direction: column; gap: 22px; }
+.square .brand { font-size: 120px; }
+.square .eyebrow { font-size: 18px; }
+.square .tag { font-size: 28px; }
+.square .desk { left: 80px; top: 520px; width: 860px; }
+.square .phone { right: 60px; top: 440px; width: 250px; }
+</style>
+</head>
+<body>
+<div class="text">
+  <div class="dots"><i style="background:#D9B13B"></i><i style="background:#8E9A72"></i><i style="background:#C27A70"></i><i style="background:#7F98AD"></i></div>
+  <div>
+    <h1 class="brand">braindump</h1>
+    <div class="eyebrow" style="margin-top:14px">weekly planner</div>
+  </div>
+  <div class="rule"></div>
+  <p class="tag">머릿속 할 일을 쏟아내고,<br>걸리는 시간별로 나눠서,<br>이번 주 캘린더 빈칸에 넣어요.</p>
+  <div class="chips"><span>무료</span><span>가입 없음</span><span>오프라인</span><span>루틴 기록</span></div>
+</div>
+<div class="desk"><img src="../desktop.png" alt=""></div>
+<div class="phone"><img src="../phone-list.png" alt=""></div>
+<script>document.body.className = location.hash.slice(1) || 'wide';</script>
+</body>
+</html>
