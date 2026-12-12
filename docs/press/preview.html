@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { width: 1600px; height: 1000px; background: #f6f4ef; color: #222; font-family: "Gowun Batang", serif; overflow: hidden; position: relative; word-break: keep-all; }
+.text { position: absolute; left: 110px; top: 0; bottom: 0; width: 600px; display: flex; flex-direction: column; justify-content: center; gap: 30px; }
+.no { font-family: "EB Garamond", serif; font-style: italic; font-size: 30px; color: #8a8a8a; display: flex; align-items: center; gap: 14px; }
+.no i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+h1 { margin: 0; font-size: 54px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
+.rule { width: 72px; height: 2px; background: #222; }
+ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px; counter-reset: s; }
+li { counter-increment: s; position: relative; padding-left: 52px; font-size: 27px; line-height: 1.55; color: #3a3a3a; }
+li::before { content: counter(s); position: absolute; left: 0; top: 3px; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #222; font-family: "EB Garamond", serif; font-size: 21px; display: grid; place-items: center; color: #222; }
+b { color: #222; background: linear-gradient(transparent 62%, var(--hl, #f1e2a6) 62%); font-weight: 700; }
+.phone { position: absolute; right: 150px; top: 70px; width: 400px; border-radius: 50px; overflow: hidden; border: 12px solid #222; box-shadow: 0 30px 70px rgba(0,0,0,.22); background: #fff; }
+.phone img { display: block; width: 100%; }
+.phone.crop { height: 860px; }
+.desk { position: absolute; left: 640px; top: 150px; width: 1100px; border-radius: 16px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.16); border: 1px solid #ddd; background: #fff; }
+.desk img { display: block; width: 100%; }
+.desk-page .text { width: 470px; }
+.desk-page h1 { font-size: 50px; }
+.desk-page li { font-size: 25px; }
+.panel { position: absolute; right: 150px; top: 70px; width: 420px; height: 860px; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.16); border: 1px solid #ddd; background: #fff; }
+.panel img { display: block; width: 100%; }
+section { display: none; position: absolute; inset: 0; }
+section.on { display: block; }
+</style>
+</head>
+<body>
+
+<section id="desktop" class="desk-page">
+  <div class="text">
+    <div class="no"><i style="background:#D9B13B"></i>overview</div>
+    <h1>이번 주가<br>한 화면에</h1>
+    <div class="rule"></div>
+    <ol>
+      <li>왼쪽엔 <b>할 일 목록</b>, 오른쪽엔 <b>이번 주 캘린더</b>.</li>
+      <li>목록의 할 일을 <b>캘린더로 끌어다</b> 놓으면 그 시간에 들어가요.</li>
+      <li>로그인 없이 바로 쓰고, <b>오프라인</b>에서도 열려요.</li>
+    </ol>
+  </div>
+  <div class="desk"><img src="../desktop.png" alt=""></div>
+</section>
+
+<section id="list">
+  <div class="text">
+    <div class="no"><i style="background:#D9B13B"></i>i. 쏟아내기</div>
+    <h1>떠오르는 대로<br>한 줄씩 적어요</h1>
+    <div class="rule"></div>
+    <ol>
+      <li><b>할 일</b> 탭에 한 줄에 하나씩 적어요.</li>
+      <li><b>“10분”, “2시간”</b>을 같이 적으면 걸리는 시간별로 나뉘어요.</li>
+      <li><b>#직장</b>처럼 태그를 붙이면 그 캘린더로 바로 분류돼요.</li>
+    </ol>
+  </div>
+  <div class="phone crop"><img src="../phone-list.png" alt=""></div>
+</section>
+
+<section id="calendar">
+  <div class="text">
+    <div class="no"><i style="background:#8E9A72"></i>ii. 배치하기</div>
+    <h1>이번 주 빈칸에<br>알아서 넣어요</h1>
+    <div class="rule"></div>
+    <ol style="--hl:#dfe5cf">
+      <li><b>자동 배치하기</b>를 누르면 일정 사이 빈 시간에 채워 넣어요.</li>
+      <li>직장 할 일은 <b>평일 근무 시간</b>에, 나머지는 그 밖과 주말에.</li>
+      <li>마음에 안 들면 블록을 <b>끌어서 옮기면</b> 돼요.</li>
+    </ol>
+  </div>
+  <div class="phone crop"><img src="../phone-calendar.png" alt=""></div>
+</section>
+
+<section id="routine">
+  <div class="text">
+    <div class="no"><i style="background:#C27A70"></i>iii. 루틴</div>
+    <h1>매일 하는 일은<br>체크만 해요</h1>
+    <div class="rule"></div>
+    <ol style="--hl:#f0d6d1">
+      <li><b>루틴</b> 탭에서 매일 · 평일 · 요일을 골라 등록해요.</li>
+      <li>그날 한 일은 <b>체크</b>만. 다음 날이면 새로 시작돼요.</li>
+      <li><b>기록</b> 탭에서 달성률과 연속 기록을 모아 봐요.</li>
+    </ol>
+  </div>
+  <div class="phone crop"><img src="../phone-routine.png" alt=""></div>
+</section>
+
+<section id="connect">
+  <div class="text">
+    <div class="no"><i style="background:#7F98AD"></i>iv. 캘린더 연결</div>
+    <h1>쓰던 캘린더도<br>같이 봐요</h1>
+    <div class="rule"></div>
+    <ol style="--hl:#d7e0e8">
+      <li>Apple · Google · Outlook 캘린더의 <b>.ics 링크</b>를 복사해요.</li>
+      <li><b>설정 → 캘린더 연결</b>에 붙여 넣으면 일정이 같이 보여요.</li>
+      <li>링크 없이 이름만 넣으면 <b>이 앱에서만 쓰는 캘린더</b>가 돼요.</li>
+    </ol>
+  </div>
+  <div class="panel"><img src="../guide-settings.png" alt=""></div>
+</section>
+
+<script>document.getElementById(location.hash.slice(1) || 'list').classList.add('on');</script>
+</body>
+</html>
